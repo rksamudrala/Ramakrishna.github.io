@@ -1,714 +1,1344 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramakrishna Samudrala | Delivery Leader & Data Platform Architect</title>
-    <meta name="description" content="Delivery leader and data platform architect with 18+ years in enterprise BI, Power BI and Microsoft Fabric, Databricks, and regulated pharma and healthcare analytics.">
-    <!-- Google Fonts & FontAwesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-dark: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --primary-glow: #38bdf8;
-            --accent-cyan: #06b6d4;
-            --accent-violet: #8b5cf6;
-            --accent-amber: #f59e0b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --gradient-accent: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 50%, #ec4899 100%);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramakrishna Samudrala | Data &amp; Analytics Leader</title>
+  <meta
+    name="description"
+    content="Executive portfolio of Dr. Ramakrishna Samudrala, Data &amp; Analytics Leader with 18+ years in pharma data management, GxP/HIPAA governance, Power BI, Microsoft Fabric, and Databricks BI modernization."
+  />
+  <meta property="og:title" content="Ramakrishna Samudrala | Data &amp; Analytics Leader" />
+  <meta
+    property="og:description"
+    content="Executive portfolio of Dr. Ramakrishna Samudrala, Data &amp; Analytics Leader specializing in pharma data management, governance, and legacy-to-cloud BI modernization."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --canvas: #f7f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #eff2f0;
+      --ink: #141c1a;
+      --ink-secondary: #43504c;
+      --ink-muted: #64736e;
+      --hairline: #dce2df;
+      --hairline-strong: #c2cbc7;
+      --accent: #0f5c46;
+      --accent-hover: #0a4635;
+      --accent-tint: #ebf3f0;
+      --bronze: #9a5b25;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --container: 1160px;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            scroll-behavior: smooth;
-        }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 65%, rgba(139, 92, 246, 0.12) 0%, transparent 40%);
-            background-attachment: fixed;
-        }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        /* Glassmorphism Panel */
-        .glass-panel {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
 
-        /* Floating Navbar */
-        nav {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1100px;
-            z-index: 1000;
-            padding: 0.8rem 1.8rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
 
-        .nav-logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-        }
+    @media (min-width: 1024px) { .container { padding: 0 32px; } }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--canvas);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    header.scrolled {
+      background: rgba(247, 248, 247, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom-color: var(--hairline);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 64px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-color: rgba(15, 92, 70, 0.6);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
-        .nav-links a:hover {
-            color: var(--primary-glow);
-            text-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+    .btn-secondary:hover { border-color: var(--hairline-strong); background: var(--surface-subtle); }
+    .btn-text { color: var(--ink-secondary); padding: 10px 12px; }
+    .btn-text:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .btn-lg { padding: 12px 20px; }
 
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 120px 20px 60px;
-            text-align: center;
-        }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 16px 24px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mobile-drawer a:last-of-type { border-bottom: none; }
 
-        .hero-content {
-            max-width: 850px;
-        }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-btn, .mobile-drawer { display: none !important; }
+    }
+    .nav-cta-desktop { display: none; }
+    @media (min-width: 640px) { .nav-cta-desktop { display: inline-flex; } }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: 30px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            color: var(--primary-glow);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    @media (min-width: 1024px) { .hero { padding: 64px 0 80px; } }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 7fr 5fr; gap: 48px; }
+    }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; }
+    .kicker { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+    .hero h1 {
+      margin-top: 20px;
+      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+    }
+    .hero-lead {
+      margin-top: 24px;
+      font-size: 1.0625rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+    .hero-keywords {
+      margin-top: 16px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 1.2rem;
-            letter-spacing: -1px;
-        }
+    /* Architecture Blueprint */
+    .blueprint {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 24px;
+      height: 100%;
+    }
+    @media (min-width: 640px) { .blueprint { padding: 32px; } }
+    .blueprint-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .blueprint-head h2 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+    .tier-list { margin-top: 20px; display: flex; flex-direction: column; }
+    .tier-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: rgba(247, 248, 247, 0.7);
+      color: var(--ink-secondary);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tier-btn:hover { border-color: var(--hairline-strong); background: var(--surface-subtle); }
+    .tier-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+      color: var(--ink);
+    }
+    .tier-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .tier-idx { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); }
+    .tier-btn.active .tier-idx { color: var(--accent); font-weight: 500; }
+    .tier-label { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tier-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); white-space: nowrap; }
+    .tier-btn.active .tier-count { color: var(--accent); }
+    .tier-arrow {
+      text-align: center;
+      color: var(--hairline-strong);
+      font-size: 0.75rem;
+      line-height: 1;
+      padding: 5px 0;
+      user-select: none;
+    }
+    .tier-panel {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+    .tier-panel-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.75rem;
+    }
+    .tier-context { color: var(--accent); font-weight: 500; }
+    .tier-summary { margin-top: 8px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
+    .tier-components { margin-top: 12px; font-size: 0.75rem; line-height: 1.6; color: var(--ink-muted); }
+    .tier-proofs {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-proofs li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+    .dash { color: var(--accent); flex-shrink: 0; }
 
-        .text-gradient {
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    /* Metrics Strip */
+    .metrics {
+      margin-top: 56px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 32px 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 24px;
+    }
+    @media (min-width: 640px) { .metrics { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .metrics { grid-template-columns: repeat(5, 1fr); } }
+    .metric-val { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; }
+    .metric-label { margin-top: 6px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .metric-ctx { margin-top: 2px; font-size: 0.75rem; color: var(--ink-muted); }
 
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            font-weight: 400;
-        }
+    /* Sections */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .section.no-border { border-top: none; }
+    @media (min-width: 1024px) { .section { padding: 92px 0; } }
+    .section h2 {
+      font-size: clamp(1.875rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      margin-top: 12px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+    .section-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    @media (min-width: 1024px) {
+      .section-top { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
 
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1.2rem;
-            margin-top: 2.5rem;
-        }
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: 4fr 8fr; gap: 48px; } }
+    .about-body { display: flex; flex-direction: column; gap: 20px; }
+    .about-body p { font-size: 1.03125rem; line-height: 1.72; color: var(--ink-secondary); max-width: 68ch; }
+    .about-clients {
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .about-clients strong { color: var(--ink); font-weight: 600; }
 
-        .stat-card {
-            padding: 1.2rem;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
+    /* Filters */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
+    /* Capabilities */
+    .comp-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) { .comp-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .comp-grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--hairline-strong); }
+    .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.75rem; }
+    .card-meta .idx { font-family: var(--font-mono); color: var(--accent); }
+    .card-meta .dom { color: var(--ink-muted); }
+    .card h3 { margin-top: 16px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card p { margin-top: 10px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
+    .card ul {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card ul li { display: flex; gap: 8px; font-size: 0.75rem; line-height: 1.6; color: var(--ink-secondary); }
 
-        .stat-number {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-glow);
-        }
+    /* Migration Table */
+    .table-block { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--hairline); }
+    .table-head { display: flex; flex-direction: column; gap: 6px; }
+    @media (min-width: 640px) { .table-head { flex-direction: row; align-items: baseline; justify-content: space-between; } }
+    .table-head h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    .table-wrap { margin-top: 24px; overflow-x: auto; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+    th {
+      padding: 12px 16px 12px 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--hairline);
+    }
+    td {
+      padding: 16px 16px 16px 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    td.src { font-weight: 500; color: var(--ink); white-space: nowrap; }
+    td.tgt { font-weight: 500; color: var(--accent); white-space: nowrap; }
+    td.sec { color: var(--ink-muted); white-space: nowrap; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.7); }
 
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    /* Experience */
+    .exp-filter-wrap { margin-top: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (min-width: 1024px) { .exp-item { grid-template-columns: 4fr 8fr; gap: 40px; } }
+    .exp-dates { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--accent); }
+    .exp-company { margin-top: 8px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+    .exp-loc { margin-top: 4px; font-size: 0.875rem; color: var(--ink-muted); }
+    .exp-clients { margin-top: 12px; font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.5; }
+    .exp-clients strong { color: var(--ink); font-weight: 600; }
+    .exp-role-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .exp-role { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+    .collapse-btn {
+      padding: 6px 10px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .collapse-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .exp-summary { margin-top: 12px; font-size: 0.9375rem; line-height: 1.65; color: var(--ink-secondary); }
+    .exp-list { margin-top: 24px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .exp-list li { display: flex; gap: 12px; font-size: 0.875rem; line-height: 1.65; color: var(--ink-secondary); }
+    .exp-list strong { color: var(--ink); font-weight: 600; }
+    .exp-stack {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .exp-stack strong { color: var(--ink-secondary); font-weight: 500; }
+    .exp-details.hidden { display: none; }
 
-        /* Layout Sections */
-        section {
-            max-width: 1100px;
-            margin: 0 auto 80px;
-            padding: 0 20px;
-        }
+    /* Awards */
+    .awards-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .awards-grid { grid-template-columns: repeat(2, 1fr); } }
+    .award-card {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .award-issuer { font-size: 0.75rem; font-weight: 500; color: var(--bronze); }
+    .award-card h3 { margin-top: 16px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    .award-sub { margin-top: 4px; font-size: 0.875rem; font-weight: 500; color: var(--ink-secondary); }
+    .award-desc { margin-top: 16px; font-size: 0.875rem; line-height: 1.65; color: var(--ink-secondary); }
 
-        .section-header {
-            margin-bottom: 2.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+    /* Education & Credentials */
+    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+    @media (min-width: 1024px) { .edu-grid { grid-template-columns: 5fr 7fr; } }
+    .edu-list { margin-top: 32px; border-top: 1px solid var(--hairline); }
+    .edu-row { padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+    .edu-row h3 { font-size: 1.25rem; font-weight: 600; }
+    .edu-inst { margin-top: 4px; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+    .edu-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
+    .cred-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (min-width: 640px) {
+      .cred-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; }
+    }
+    .cred-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .cred-issuer { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
+    .cred-type { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); white-space: nowrap; }
 
-        .section-header h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
+    /* Closing CTA */
+    .cta-box {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    @media (min-width: 1024px) {
+      .cta-box { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px; }
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); font-weight: 600; letter-spacing: -0.02em; }
+    .cta-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: var(--ink-muted); }
+    .cta-links a:hover { color: var(--accent); }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
 
-        .section-header .line {
-            flex-grow: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--card-border), transparent);
-        }
+    /* Footer */
+    footer { border-top: 1px solid var(--hairline); }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--ink); }
 
-        /* Award Cards */
-        .awards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 28, 26, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 512px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .modal-head h2 { margin-top: 4px; font-size: 1.5rem; font-weight: 600; }
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      font-size: 1.125rem;
+    }
+    .close-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .modal-list { margin-top: 20px; border-top: 1px solid var(--hairline); }
+    .modal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .modal-label { font-size: 0.75rem; color: var(--ink-muted); }
+    .modal-val { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+    .copy-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .copy-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .modal-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .modal-actions .btn { flex: 1; min-width: 150px; }
 
-        .award-card {
-            padding: 1.8rem;
-            position: relative;
-            overflow: hidden;
-            border-left: 4px solid var(--accent-amber);
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(30, 41, 59, 0.5) 100%);
-        }
-
-        .award-card i {
-            font-size: 2rem;
-            color: var(--accent-amber);
-            margin-bottom: 1rem;
-        }
-
-        .award-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .award-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        /* Competency Grid */
-        .competencies-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .comp-card {
-            padding: 1.8rem;
-            transition: all 0.3s ease;
-        }
-
-        .comp-card:hover {
-            border-color: rgba(56, 189, 248, 0.3);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
-        }
-
-        .comp-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(56, 189, 248, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-glow);
-            font-size: 1.2rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .comp-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .comp-card p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        /* Timeline Experience */
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            bottom: 10px;
-            width: 2px;
-            background: linear-gradient(180deg, var(--primary-glow), var(--accent-violet), transparent);
-        }
-
-        .timeline-node {
-            position: relative;
-            margin-bottom: 2.5rem;
-        }
-
-        .timeline-node::before {
-            content: '';
-            position: absolute;
-            left: -2rem;
-            top: 6px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--primary-glow);
-            box-shadow: 0 0 10px var(--primary-glow);
-            transform: translateX(-4px);
-        }
-
-        .exp-card {
-            padding: 1.8rem;
-        }
-
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .exp-role {
-            font-size: 1.15rem;
-            font-weight: 700;
-        }
-
-        .exp-company {
-            color: var(--primary-glow);
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .exp-dates {
-            font-size: 0.85rem;
-            padding: 4px 12px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-        }
-
-        .exp-list {
-            list-style: none;
-        }
-
-        .exp-list li {
-            position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.6rem;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        .exp-list li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: var(--accent-violet);
-        }
-
-        .tag-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 1rem;
-        }
-
-        .tag {
-            font-size: 0.78rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: rgba(139, 92, 246, 0.15);
-            color: #c084fc;
-            border: 1px solid rgba(139, 92, 246, 0.2);
-        }
-
-        .contact-btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        .action-btn {
-            padding: 10px 22px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: var(--gradient-accent);
-            color: var(--text-main);
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: var(--primary-glow);
-        }
-
-        .cert-card {
-            grid-column: 1 / -1;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--card-border);
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links { display: none; }
-            .exp-header { flex-direction: column; }
-            .awards-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <header id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Ramakrishna Samudrala</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary nav-cta-desktop" data-open-contact>Get in Touch</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#experience">Experience</a>
+      <a href="#honors">Honors</a>
+      <a href="#education">Education</a>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;" data-open-contact>Get in Touch</button>
+    </div>
+  </header>
 
-    <!-- Floating Navbar -->
-    <nav class="glass-panel">
-        <a href="#" class="nav-logo">Ramakrishna Samudrala</a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#awards">Honors</a></li>
-            <li><a href="#expertise">Capabilities</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Header -->
-    <header class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fa-solid fa-flask-vial"></i> Delivery Leader & Data Platform Architect
-            </div>
-            <h1>Transforming Enterprise Analytics with <span class="text-gradient">Precision & Scale</span></h1>
-            <p class="hero-subtitle">Delivery leader and data platform architect with 18+ years leading legacy-to-cloud modernizations, cross-functional engineering teams, and high-compliance pharma and healthcare analytics programs.</p>
-            
-            <div class="contact-btn-group">
-                <a href="mailto:ram.samudrala10@gmail.com" class="action-btn btn-primary">
-                    <i class="fa-solid fa-paper-plane"></i> Get in Touch
-                </a>
-                <a href="https://www.linkedin.com/in/ram-samudrala" target="_blank" class="action-btn btn-secondary">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn
-                </a>
-            </div>
-
-            <!-- Stats Bar -->
-            <div class="hero-stats">
-                <div class="glass-panel stat-card">
-                    <div class="stat-number">18+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="glass-panel stat-card">
-                    <div class="stat-number">20+</div>
-                    <div class="stat-label">Engineers Managed</div>
-                </div>
-                <div class="glass-panel stat-card">
-                    <div class="stat-number">10+</div>
-                    <div class="stat-label">Years of Power BI</div>
-                </div>
-                <div class="glass-panel stat-card">
-                    <div class="stat-number">$0.52M</div>
-                    <div class="stat-label">2025 RFP Win TCV</div>
-                </div>
-                <div class="glass-panel stat-card">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">RFP Win Rate</div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Professional Summary -->
-    <section id="about">
-        <div class="glass-panel" style="padding: 2.2rem;">
-            <p style="font-size: 1.05rem; color: #cbd5e1; line-height: 1.8;">
-                Delivery leader and data platform architect with 18+ years of experience driving enterprise data analytics transformation, BI modernization, and multi-team program delivery. Currently leads delivery for two global pharma clients at Cognizant, owning delivery, estimation, SOWs, hiring, and a multi-million-franc annual P&amp;L across cross-functional teams of 20+ engineers. Specialized in migrating legacy reporting platforms (Cognos, Qlik Sense, Spotfire, MicroStrategy, BusinessObjects, Tableau) to Power BI and Microsoft Fabric, and in Databricks-based modernization using Lakehouse Medallion architecture, Data Mesh, and federated governance. Brings 10+ years of hands-on Power BI depth (semantic models, row-level security, self-service analytics), GxP/HIPAA compliance experience, and pre-sales strategy. Holds a Ph.D., bringing quantitative rigor and scientific discipline to enterprise analytics.
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <p class="kicker">Data &amp; Analytics Leader &middot; Pharma &amp; Healthcare &middot; Hyderabad, India</p>
+            <h1>Trusted Pharma Data &amp; Enterprise BI Modernization</h1>
+            <p class="hero-lead">
+              Eighteen years turning complex legacy reporting estates into governed Power BI, Microsoft Fabric, and Databricks platforms&mdash;leading multi-team pharma programs under GxP and HIPAA rigor.
             </p>
+            <p class="hero-keywords">
+              Data Quality &middot; Reconciliation &middot; Veeva Data &middot; Data Governance &middot; Snowflake &middot; Databricks &middot; Power BI &amp; Fabric
+            </p>
+            <div class="hero-actions">
+              <!-- Replace href below with your resume PDF filename inside your GitHub repository -->
+              <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-primary btn-lg">Download Resume</a>
+              <button type="button" class="btn btn-secondary btn-lg" data-open-contact>Contact Details</button>
+              <a href="https://www.linkedin.com/in/ram-samudrala" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-lg">LinkedIn &#8599;</a>
+            </div>
+          </div>
+
+          <div class="blueprint">
+            <div>
+              <div class="blueprint-head">
+                <h2>Delivery Architecture Blueprint</h2>
+                <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">4-Tier Model</span>
+              </div>
+              <div class="tier-list" id="tier-list" role="tablist" aria-label="Architecture layers"></div>
+            </div>
+            <div class="tier-panel" id="tier-panel" role="tabpanel"></div>
+          </div>
         </div>
+
+        <div class="metrics">
+          <div>
+            <div class="metric-val tabular">18+</div>
+            <div class="metric-label">Years Experience</div>
+            <div class="metric-ctx">Analytics, EDW &amp; BI delivery</div>
+          </div>
+          <div>
+            <div class="metric-val tabular">20+</div>
+            <div class="metric-label">Engineers Led</div>
+            <div class="metric-ctx">Two cross-functional pharma teams</div>
+          </div>
+          <div>
+            <div class="metric-val tabular">10+</div>
+            <div class="metric-label">Years of Power BI</div>
+            <div class="metric-ctx">Semantic models, RLS &amp; self-service</div>
+          </div>
+          <div>
+            <div class="metric-val tabular">CHF 1.5M</div>
+            <div class="metric-label">Annual P&amp;L Owned</div>
+            <div class="metric-ctx">Novartis &amp; Sandoz delivery</div>
+          </div>
+          <div>
+            <div class="metric-val tabular">$0.52M</div>
+            <div class="metric-label">2025 RFP Win TCV</div>
+            <div class="metric-ctx">100% win rate (3 of 3 proposals)</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Honors & Achievements -->
-    <section id="awards">
-        <div class="section-header">
-            <h2>Honors & Key Recognition</h2>
-            <div class="line"></div>
+    <!-- About -->
+    <section id="about" class="section no-border">
+      <div class="container about-grid">
+        <div>
+          <h2>Executive Profile</h2>
+          <p class="section-desc" style="font-size:0.875rem;">
+            Bridging scientific discipline, enterprise cloud engineering, and accountable program delivery for regulated life sciences clients.
+          </p>
         </div>
-        <div class="awards-grid">
-            <div class="glass-panel award-card">
-                <i class="fa-solid fa-trophy"></i>
-                <h3>Hyderabad Elixir 2025 Award</h3>
-                <p><strong>Champion of Hyderabad:</strong> Awarded by Cognizant for performance excellence, outstanding leadership, and impactful BI modernization execution.</p>
-            </div>
-            <div class="glass-panel award-card" style="border-left-color: var(--primary-glow); background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 41, 59, 0.5) 100%);">
-                <i class="fa-solid fa-award" style="color: var(--primary-glow);"></i>
-                <h3>Cheers Award for Delivery Excellence</h3>
-                <p>Awarded by Cognizant for stepping in to successfully rescue and deliver a high-visibility, escalated Finance department Qlik-to-Power BI migration project.</p>
-            </div>
+        <div class="about-body">
+          <p>
+            Data and analytics leader and platform architect with 18+ years of experience driving enterprise analytics transformation, BI modernization, and multi-team delivery, including 10+ years of hands-on Power BI depth.
+          </p>
+          <p>
+            Currently leads two cross-functional teams (20+ resources) at Cognizant for global pharma clients Novartis and Sandoz&mdash;including work on Veeva data&mdash;owning end-to-end delivery, estimation, SOWs, hiring, and annual revenue responsibility of roughly CHF 1.5M.
+          </p>
+          <p>
+            Experienced in QC checks, reconciliation, validation, data masking, and PII/PHI protection across every employer, operating strictly within GxP and HIPAA environments. Holds a Ph.D. in Chemistry and certifications in Microsoft Fabric and Databricks.
+          </p>
+          <div class="about-clients">
+            <span><strong>Current Clients:</strong> Novartis &amp; Sandoz</span>
+            <span><strong>Prior Enterprise Accounts:</strong> Nike &middot; BNY Mellon &middot; Concentra</span>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Core Expertise -->
-    <section id="expertise">
-        <div class="section-header">
+    <!-- Capabilities -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
             <h2>Core Capabilities</h2>
-            <div class="line"></div>
+            <p class="section-desc">
+              Spanning data stewardship, GxP/HIPAA compliance, cloud lakehouse engineering, self-service Power BI, and multi-team commercial delivery.
+            </p>
+          </div>
+          <div class="filter-bar" id="cap-filters" role="tablist" aria-label="Filter core capabilities"></div>
         </div>
-        <div class="competencies-grid">
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-chart-line"></i></div>
-                <h3>Executive Leadership</h3>
-                <p>Multi-Team Program Management (20+ engineers), P&amp;L Ownership, SOWs &amp; Estimation (90%+ approval rate), Pre-Sales RFP Solutioning ($0.52M TCV), Hiring &amp; Mentoring, Escalation Turnaround.</p>
-            </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-cloud"></i></div>
-                <h3>Modern Cloud Architecture</h3>
-                <p>Microsoft Power BI &amp; Fabric, Databricks, Azure Data Platform, Lakehouse Medallion Architecture, Data Mesh, Federated Governance, Snowflake, SQL, Python, ETL/ELT.</p>
-            </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
-                <h3>Legacy BI Conversions</h3>
-                <p>Qlik Sense, Cognos, TIBCO Spotfire, MicroStrategy, BusinessObjects, Tableau, and Crystal Reports to Microsoft Power BI &amp; Fabric semantic models and DAX measures.</p>
-            </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-microscope"></i></div>
-                <h3>Regulated Science Analytics</h3>
-                <p>Pharmaceutical Analytics, Healthcare RCM, GxP Compliance, HIPAA Standards, Quantitative Research Methodology, Data-Driven Hypothesis Testing.</p>
-            </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-database"></i></div>
-                <h3>Data Modeling &amp; Self-Service BI</h3>
-                <p>Semantic layer design, dimensional modeling, row-level security, DAX and Power Query, governed self-service analytics, Procurement (S2C/P2P) and Finance KPIs.</p>
-            </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-robot"></i></div>
-                <h3>AI-Accelerated Delivery</h3>
-                <p>Generative AI engineering with Databricks and Power BI to speed up legacy workflow migrations, plus AI coding assistants to improve SDLC efficiency.</p>
-            </div>
+        <div class="comp-grid" id="comp-grid"></div>
+
+        <div class="table-block">
+          <div class="table-head">
+            <h3>Platform Modernization Track Record</h3>
+            <span style="font-size:0.75rem;color:var(--ink-muted);">Legacy reporting &amp; workflow conversions delivered in production</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Legacy Platform</th>
+                  <th>Target Architecture</th>
+                  <th>Sector &amp; Context</th>
+                  <th>Delivery Scope</th>
+                </tr>
+              </thead>
+              <tbody id="migration-body"></tbody>
+            </table>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Experience Timeline -->
-    <section id="experience">
-        <div class="section-header">
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
             <h2>Professional Experience</h2>
-            <div class="line"></div>
+            <p class="section-desc">
+              Eighteen years of progressive architecture and delivery leadership across global pharmaceuticals, US healthcare revenue cycle, financial services, and retail.
+            </p>
+          </div>
+          <span class="mono tabular" id="exp-count" style="font-size:0.75rem;color:var(--ink-muted);white-space:nowrap;"></span>
         </div>
-
-        <div class="timeline">
-            <!-- Cognizant -->
-            <div class="timeline-node">
-                <div class="glass-panel exp-card">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-role">Sr. Architect / Sr. Manager - Projects</div>
-                            <div class="exp-company">Cognizant Technology Solutions — Hyderabad, India</div>
-                        </div>
-                        <span class="exp-dates">01/2024 – Present</span>
-                    </div>
-                    <ul class="exp-list">
-                        <li><strong>Pharma Delivery Leadership:</strong> Currently lead delivery for two global pharma clients, including the solution delivery track for a long-running legacy-to-Power-BI reporting migration where business users keep returning with new work after seeing the quality of delivery.</li>
-                        <li><strong>Commercial Ownership:</strong> Own an annual P&amp;L of roughly CHF 1.5M, write SOWs, run estimation, and interview and select candidates for the team.</li>
-                        <li><strong>High-Visibility Project Rescue:</strong> Took over a critical, stalled Finance department project migrating complex Qlik Sense dashboards to Power BI; completed execution with high stakeholder acclaim, earning Cognizant's Cheers Award.</li>
-                        <li><strong>Business Growth:</strong> Drove technical solutioning and RFP proposals, securing $0.52M TCV in 2025 with a 100% win rate (3/3).</li>
-                        <li><strong>Multi-Team Delivery:</strong> Directed two cross-functional teams (20+ resources) across concurrent multi-million-dollar modernization programs with on-time delivery.</li>
-                        <li><strong>Platform Modernization:</strong> Spearheaded legacy reporting migrations (Qlik, Cognos, Spotfire, MicroStrategy) to Power BI/Fabric; converted Alteryx workflows using Databricks.</li>
-                        <li><strong>Generative AI Innovation:</strong> Pioneered Generative AI engineering practices (Databricks, Power BI) to accelerate legacy workflow migrations and lift team delivery efficiency.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Microsoft Fabric</span>
-                        <span class="tag">Power BI</span>
-                        <span class="tag">Databricks</span>
-                        <span class="tag">Qlik Migration</span>
-                        <span class="tag">RFP Strategy</span>
-                        <span class="tag">P&amp;L &amp; SOWs</span>
-                        <span class="tag">Pharma / GxP</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Amplify Analytix -->
-            <div class="timeline-node">
-                <div class="glass-panel exp-card">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-role">Sr. Architect</div>
-                            <div class="exp-company">Amplify Analytix — Bangalore, India</div>
-                        </div>
-                        <span class="exp-dates">12/2021 – 12/2023</span>
-                    </div>
-                    <ul class="exp-list">
-                        <li>Architected full deployment lifecycles converting Crystal Reports and Cognos into Power BI for key Healthcare/RCM accounts.</li>
-                        <li>Unified data from Snowflake, SQL Server, Salesforce, and Oracle sources into governed reporting architectures, including MicroStrategy Intelligence Cubes and Dossiers; migrated Tableau dashboards to Power BI.</li>
-                        <li>Presented real-time C-suite executive dashboards providing denial rates and cash flow analytics that directly optimized revenue cycle operations.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Power BI</span>
-                        <span class="tag">Snowflake</span>
-                        <span class="tag">Cognos</span>
-                        <span class="tag">Healthcare RCM</span>
-                        <span class="tag">Tableau Migration</span>
-                        <span class="tag">MicroStrategy</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Conifer Health Solutions -->
-            <div class="timeline-node">
-                <div class="glass-panel exp-card">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-role">Architect / Sr. BI Developer / Administrator</div>
-                            <div class="exp-company">Conifer Health Solutions — Tinley Park, Illinois, USA</div>
-                        </div>
-                        <span class="exp-dates">04/2015 – 11/2021</span>
-                    </div>
-                    <ul class="exp-list">
-                        <li>Managed and mentored a BI development team for four years; partnered with client DBA teams to design an Oracle-based Enterprise Data Warehouse and Cognos reporting platform.</li>
-                        <li>Served as SME for decommissioning legacy systems, converting Cognos reports to GE Informatics, Power BI, and MicroStrategy with zero operational downtime.</li>
-                        <li>Built BI solutions for claims analysis, billing discrepancy resolution, and audit compliance to support revenue capture and governance.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Oracle EDW</span>
-                        <span class="tag">Cognos</span>
-                        <span class="tag">Team Leadership</span>
-                        <span class="tag">Audit Compliance</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Upen Group -->
-            <div class="timeline-node">
-                <div class="glass-panel exp-card">
-                    <div class="exp-header">
-                        <div>
-                            <div class="exp-role">Consultant / Sr. BI Developer</div>
-                            <div class="exp-company">Upen Group Inc. — Irving, Texas, USA</div>
-                        </div>
-                        <span class="exp-dates">05/2008 – 04/2015</span>
-                    </div>
-                    <ul class="exp-list">
-                        <li>Delivered end-to-end BI solutions and reporting architectures for enterprise clients across retail, financial services, healthcare, and education.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Cognos</span>
-                        <span class="tag">Enterprise Reporting</span>
-                        <span class="tag">Consulting</span>
-                    </div>
-                </div>
-            </div>
+        <div class="exp-filter-wrap">
+          <div class="filter-bar" id="exp-filters" role="tablist" aria-label="Filter experience by focus area"></div>
         </div>
+        <div id="exp-list"></div>
+      </div>
+    </section>
+
+    <!-- Honors -->
+    <section id="honors" class="section">
+      <div class="container">
+        <h2>Honors &amp; Recognition</h2>
+        <p class="section-desc">
+          Recognized at Cognizant for leadership impact, delivery turnaround, and enterprise BI modernization excellence.
+        </p>
+        <div class="awards-grid">
+          <div class="award-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+              <span class="award-issuer">Cognizant Technology Solutions</span>
+              <span class="mono tabular" style="font-size:0.75rem;color:var(--ink-muted);">2025</span>
+            </div>
+            <h3>Hyderabad Elixir 2025</h3>
+            <div class="award-sub">Champion of Hyderabad</div>
+            <p class="award-desc">
+              Recognized for delivery impact, performance excellence, outstanding leadership, and impactful BI modernization execution across global pharma accounts.
+            </p>
+          </div>
+          <div class="award-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+              <span class="award-issuer">Cognizant Technology Solutions</span>
+              <span class="mono tabular" style="font-size:0.75rem;color:var(--ink-muted);">2024&ndash;2025</span>
+            </div>
+            <h3>Cheers Award for Excellence in Delivery</h3>
+            <div class="award-sub">High-Priority Finance Migration Turnaround</div>
+            <p class="award-desc">
+              Awarded for stepping in to rescue and successfully deliver a high-visibility, escalated Finance department Qlik Sense-to-Power BI migration project.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Education & Credentials -->
-    <section id="education">
-        <div class="section-header">
-            <h2>Education & Credentials</h2>
-            <div class="line"></div>
+    <section id="education" class="section">
+      <div class="container edu-grid">
+        <div>
+          <h2>Education</h2>
+          <div class="edu-list">
+            <div class="edu-row">
+              <h3>Ph.D. in Chemistry</h3>
+              <p class="edu-inst">University of Mississippi &middot; USA</p>
+              <p class="edu-note">Advanced quantitative research methodology, analytical rigor, and scientific discipline applied to regulated life sciences analytics.</p>
+            </div>
+            <div class="edu-row">
+              <h3>Master's Degree</h3>
+              <p class="edu-inst">Devi Ahilya University &middot; Indore, India</p>
+            </div>
+          </div>
         </div>
-        <div class="competencies-grid">
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                <h3>Ph.D. Degree</h3>
-                <p><strong>University of Mississippi, USA</strong></p>
-                <p style="margin-top: 6px;">Advanced quantitative research methodology, analytical rigor, and scientific domain expertise applied to life sciences analytics.</p>
+        <div>
+          <h2>Certifications &amp; Training</h2>
+          <div class="edu-list">
+            <div class="cred-row">
+              <div>
+                <div class="cred-title">Microsoft Certified: Fabric Analytics Engineer Associate</div>
+                <div class="cred-issuer">Microsoft</div>
+              </div>
+              <span class="cred-type">Certification</span>
             </div>
-            <div class="glass-panel comp-card">
-                <div class="comp-icon"><i class="fa-solid fa-university"></i></div>
-                <h3>Master's Degree</h3>
-                <p><strong>Devi Ahilya University, Indore, India</strong></p>
+            <div class="cred-row">
+              <div>
+                <div class="cred-title">Databricks Certified: Data Engineer Associate</div>
+                <div class="cred-issuer">Databricks</div>
+              </div>
+              <span class="cred-type">Certification</span>
             </div>
-            <div class="glass-panel comp-card cert-card">
-                <div class="comp-icon"><i class="fa-solid fa-certificate"></i></div>
-                <h3>Certifications & Advanced Training</h3>
-                <ul class="exp-list" style="margin-top: 8px;">
-                    <li><strong>Microsoft Certified:</strong> Fabric Analytics Engineer Associate</li>
-                    <li><strong>Databricks Certified:</strong> Data Engineer Associate</li>
-                    <li><strong>Generative AI Engineering:</strong> Workshops on Databricks & Power BI Integration</li>
-                </ul>
+            <div class="cred-row">
+              <div>
+                <div class="cred-title">Generative AI Engineering with Databricks and Power BI</div>
+                <div class="cred-issuer">Specialized Workshops</div>
+              </div>
+              <span class="cred-type">Training</span>
             </div>
+            <div class="cred-row">
+              <div>
+                <div class="cred-title">Machine Learning with Databricks</div>
+                <div class="cred-issuer">Specialized Training</div>
+              </div>
+              <span class="cred-type">Training</span>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Dr. Ramakrishna Samudrala. Powered by GitHub Pages.</p>
-    </footer>
+    <!-- Closing CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Ready to discuss data leadership or BI modernization?</h2>
+            <p class="section-desc" style="font-size:0.9375rem;">
+              Reach out directly by email or phone, or download the latest PDF resume.
+            </p>
+            <div class="cta-links">
+              <a href="mailto:ram.samudrala10@gmail.com">ram.samudrala10@gmail.com</a>
+              <a href="tel:+919391330837" class="mono tabular">+91 9391330837</a>
+            </div>
+          </div>
+          <div class="cta-btns">
+            <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-secondary btn-lg">Resume PDF</a>
+            <button type="button" class="btn btn-primary btn-lg" data-open-contact>Get in Touch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Dr. Ramakrishna Samudrala &middot; Hyderabad, India</p>
+      <div class="footer-links">
+        <a href="mailto:ram.samudrala10@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/ram-samudrala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Ramakrishna_Samudrala_Resume.pdf" download>Resume PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <p style="font-size:0.75rem;font-weight:500;color:var(--accent);">Hyderabad, India</p>
+          <h2 id="modal-title">Connect with Ramakrishna Samudrala</h2>
+        </div>
+        <button type="button" class="close-btn" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p style="margin-top:16px;font-size:0.875rem;line-height:1.65;color:var(--ink-secondary);">
+        Available for executive conversations around pharma data management, GxP-compliant BI modernization, Microsoft Fabric and Databricks platform strategy, and delivery leadership.
+      </p>
+      <div class="modal-list">
+        <div class="modal-row">
+          <div>
+            <div class="modal-label">Email</div>
+            <a href="mailto:ram.samudrala10@gmail.com" class="modal-val">ram.samudrala10@gmail.com</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="ram.samudrala10@gmail.com">Copy</button>
+        </div>
+        <div class="modal-row">
+          <div>
+            <div class="modal-label">Phone</div>
+            <a href="tel:+919391330837" class="modal-val mono tabular">+91 9391330837</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="+91 9391330837">Copy</button>
+        </div>
+        <div class="modal-row">
+          <div>
+            <div class="modal-label">Base</div>
+            <div class="modal-val">Hyderabad, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-primary">Download Resume</a>
+        <a href="https://www.linkedin.com/in/ram-samudrala" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARCHITECTURE_TIERS = [
+      {
+        id: "sources", index: "01", label: "Source & Legacy Systems",
+        clientContext: "Novartis, Sandoz & US Healthcare RCM",
+        summary: "Consolidating regulated commercial, finance, clinical, and revenue-cycle feeds alongside legacy BI estates.",
+        components: ["Veeva Data", "Snowflake", "Oracle", "SQL Server", "Salesforce", "SAP S2C / P2P"],
+        proofPoints: [
+          "Work directly with Veeva data on the Sandoz pharma engagement",
+          "Unified Snowflake, SQL Server, Salesforce, and Oracle feeds for Healthcare RCM",
+          "Decommissioned legacy Cognos, Qlik Sense, Spotfire, Tableau, and Crystal Reports estates"
+        ]
+      },
+      {
+        id: "foundation", index: "02", label: "Lakehouse & Engineering",
+        clientContext: "Microsoft Fabric & Databricks Certified",
+        summary: "Modernizing pipelines and legacy workflows on medallion lakehouse architecture with federated data governance.",
+        components: ["Databricks", "Microsoft Fabric", "Azure Data Platform", "SQL & Python", "ETL / ELT"],
+        proofPoints: [
+          "Lakehouse / Medallion architecture and Data Mesh design patterns",
+          "Converted legacy Alteryx workflows onto Databricks engineering pipelines",
+          "Applied Generative AI workflows with Databricks and Power BI to speed migration delivery"
+        ]
+      },
+      {
+        id: "governance", index: "03", label: "Quality, GxP & Protection",
+        clientContext: "Regulated Pharma & Healthcare Standards",
+        summary: "Embedding verification, reconciliation, privacy controls, and resilience before any dataset reaches stakeholders.",
+        components: ["QC & Reconciliation", "GxP Compliance", "HIPAA / PII-PHI", "Data Masking", "Backup & DR"],
+        proofPoints: [
+          "Executed QC checks, reconciliation, and validation across every career engagement",
+          "Generated Copilot dummy data and masked production views prior to Microsoft support sharing",
+          "Migrated high- and medium-criticality GxP applications with audit-ready documentation"
+        ]
+      },
+      {
+        id: "decision", index: "04", label: "Governed Self-Service BI",
+        clientContext: "10+ Years Hands-On Power BI Depth",
+        summary: "Delivering trusted semantic layers, row-level security, and executive KPIs paired with structured end-user training.",
+        components: ["Power BI Semantic Models", "Row-Level Security", "DAX & Power Query", "Finance & RCM KPIs", "Handbooks & Training"],
+        proofPoints: [
+          "Architected Procurement (S2C / P2P) and Finance KPI dashboards with consistent metric definitions",
+          "Delivered C-suite denial rate and cash-flow dashboards for revenue cycle optimization",
+          "Authored architecture handbooks, functional specs, and training programs for end users"
+        ]
+      }
+    ];
+
+    const COMPETENCIES = [
+      {
+        index: "01", title: "Data Quality & Stewardship", domain: "Pharma & Governance",
+        description: "Rigorous verification pipelines ensuring reporting accuracy, traceability, and controlled access for sensitive enterprise datasets.",
+        capabilities: ["QC checks, reconciliation & validation", "Data masking & synthetic dummy data (Copilot)", "PII / PHI identification & controlled access"]
+      },
+      {
+        index: "02", title: "Pharma & Compliance", domain: "Pharma & Governance",
+        description: "End-to-end stewardship across life sciences and healthcare programs operating under strict regulatory validation.",
+        capabilities: ["Veeva commercial pharma data (Sandoz)", "High- & medium-criticality GxP migrations", "HIPAA standards, audit support & DR"]
+      },
+      {
+        index: "03", title: "Data Governance & Self-Service", domain: "Pharma & Governance",
+        description: "Designing durable semantic layers and repeatable business definitions so teams explore data safely without metric drift.",
+        capabilities: ["Row-level security & semantic layer design", "Procurement (S2C / P2P) & Finance KPIs", "Reusable data assets & enablement handbooks"]
+      },
+      {
+        index: "04", title: "Data Engineering & Modelling", domain: "Cloud & Data",
+        description: "Scalable cloud data foundations moving fragmented sources into dimensional and medallion architectures.",
+        capabilities: ["Databricks, Snowflake & Azure Data Platform", "Lakehouse / Medallion & Data Mesh patterns", "Advanced SQL, Python & ETL/ELT pipelines"]
+      },
+      {
+        index: "05", title: "Analytics & BI Modernization", domain: "BI Modernization",
+        description: "Multi-platform legacy conversions unifying reporting estates onto Microsoft Power BI and Fabric.",
+        capabilities: ["Power BI, Microsoft Fabric & DAX modelling", "Qlik Sense, Cognos, Spotfire & Tableau", "MicroStrategy, BusinessObjects & Crystal Reports"]
+      },
+      {
+        index: "06", title: "Leadership & AI-Accelerated Delivery", domain: "Leadership & Commercials",
+        description: "Accountable program execution combining commercial stewardship, talent growth, and modern engineering acceleration.",
+        capabilities: ["20+ engineer teams, hiring & mentoring", "CHF 1.5M P&L, SOWs, estimation & RFPs", "Generative AI engineering & end-user training"]
+      }
+    ];
+
+    const MIGRATIONS = [
+      { source: "IBM Cognos", target: "Power BI & Fabric", sector: "Pharma (GxP) Â· Healthcare", scope: "High- & medium-criticality validated reporting migrations with zero downtime" },
+      { source: "Qlik Sense", target: "Power BI Semantic Models", sector: "Global Pharma Finance", scope: "Escalated Finance turnaround earning Cognizant Cheers Award" },
+      { source: "Tableau", target: "Power BI", sector: "Healthcare RCM", scope: "Executive denial-rate, cash-flow, and operational KPI conversions" },
+      { source: "TIBCO Spotfire & BusinessObjects", target: "Power BI & Fabric", sector: "Global Pharma", scope: "Unified semantic layer, governed metrics, and self-service enablement" },
+      { source: "MicroStrategy & Crystal Reports", target: "Power BI & Oracle EDW", sector: "Healthcare RCM Â· Enterprise", scope: "Intelligence Cubes, Dossiers, and legacy report decommissioning" },
+      { source: "Alteryx Workflows", target: "Databricks Pipelines", sector: "Global Pharma", scope: "Workflow conversion accelerated with Generative AI engineering practices" }
+    ];
+
+    const EXPERIENCES = [
+      {
+        id: "cognizant",
+        role: "Sr. Architect / Sr. Manager â€” Projects (Delivery & Solution Lead)",
+        company: "Cognizant Technology Solutions",
+        location: "Hyderabad, India",
+        dates: "01/2024 â€“ Present",
+        duration: "Current Role",
+        clients: "Novartis & Sandoz",
+        summary: "Lead end-to-end delivery and solution architecture across two cross-functional pharma teams (20+ engineers), owning commercial performance, GxP-compliant BI modernization, and executive stakeholder alignment.",
+        highlights: [
+          { lead: "Team & Delivery Leadership", detail: "Own end-to-end delivery for Novartis and Sandoz across two cross-functional teams (20+ resources); mentor engineers, interview and select candidates, write SOWs, and manage estimation.", tags: ["Leadership & Commercials"] },
+          { lead: "Stakeholders & Commercials", detail: "Present roadmaps to senior client stakeholders and carry annual revenue / P&L responsibility of roughly CHF 1.5M; business users consistently return with repeat engagements.", tags: ["Leadership & Commercials"] },
+          { lead: "High-Visibility Finance Turnaround", detail: "Stepped in to rescue a stalled, high-priority Finance department Qlik Sense-to-Power BI migration; delivered to strong stakeholder acclaim, earning Cognizantâ€™s Cheers Award.", tags: ["BI Modernization", "Leadership & Commercials"] },
+          { lead: "Business Growth & RFP Wins", detail: "Drove technical solutioning and RFP proposals securing $0.52M TCV in 2025 with a 100% win rate (3 of 3 proposals), alongside a 90%+ estimation approval rate.", tags: ["Leadership & Commercials"] },
+          { lead: "Pharma Data (Veeva)", detail: "Work directly with Veeva data on the Sandoz engagement, translating stakeholder requirements into technical specifications and trusted commercial dashboards.", tags: ["Pharma & Governance", "Cloud & Data"] },
+          { lead: "GxP Compliance & Resilience", detail: "Migrated Cognos and Qlik reporting to Power BI across high- and medium-criticality GxP applications; experienced in data backup and disaster recovery planning.", tags: ["Pharma & Governance", "BI Modernization"] },
+          { lead: "Data Quality & Validation", detail: "Perform structured QC checks, reconciliation, and validation of reporting outputs prior to business release across regulated delivery tracks.", tags: ["Pharma & Governance"] },
+          { lead: "Data Masking & Synthetic Data", detail: "Created dummy datasets using Copilot for Novartis and Sandoz projects, and masked sensitive data before sharing dashboards with Microsoft to resolve a platform functionality issue.", tags: ["Pharma & Governance", "Cloud & Data"] },
+          { lead: "Governed Self-Service BI", detail: "Architect Power BI semantic models with row-level security and standardized business definitions, including Procurement (S2C / P2P) KPI dashboards.", tags: ["BI Modernization", "Pharma & Governance"] },
+          { lead: "Platform & AI-Accelerated Modernization", detail: "Spearheaded legacy migrations (Qlik, Cognos, Spotfire, MicroStrategy) to Power BI/Fabric; converted Alteryx workflows using Databricks and pioneered Generative AI engineering practices to lift team velocity.", tags: ["Cloud & Data", "BI Modernization"] },
+          { lead: "Documentation & Enablement", detail: "Prepare architecture handbooks, design and functional specifications, and lead end-user training across all IT-led projects managed.", tags: ["Leadership & Commercials", "Pharma & Governance"] }
+        ],
+        stack: ["Power BI", "Microsoft Fabric", "Databricks", "Veeva Data", "GxP", "Qlik & Cognos", "S2C / P2P", "RFP & P&L"]
+      },
+      {
+        id: "amplify",
+        role: "Sr. Architect (Delivery & Solution Lead)",
+        company: "Amplify Analytix",
+        location: "Bangalore, India",
+        dates: "12/2021 â€“ 12/2023",
+        duration: "2 yrs 1 mo",
+        clients: "Healthcare Revenue Cycle (RCM) Accounts",
+        summary: "Led full-lifecycle reporting migrations and cloud data unification for healthcare RCM clients, delivering C-suite visibility into denial rates and cash-flow performance.",
+        highlights: [
+          { lead: "Platform Migration", detail: "Architected end-to-end delivery converting Tableau dashboards, Crystal Reports, and Cognos estates into Power BI for key Healthcare RCM accounts.", tags: ["BI Modernization"] },
+          { lead: "Multi-Source Integration", detail: "Unified Snowflake, SQL Server, Salesforce, and Oracle data sources into governed reporting architectures, including MicroStrategy Intelligence Cubes and Dossiers.", tags: ["Cloud & Data", "BI Modernization"] },
+          { lead: "Executive Analytics", detail: "Presented real-time executive dashboards surfacing denial rates, cash flow, and operational RCM metrics that directly optimized revenue cycle performance.", tags: ["BI Modernization", "Leadership & Commercials"] }
+        ],
+        stack: ["Power BI", "Snowflake", "Tableau Migration", "Cognos", "MicroStrategy", "Crystal Reports", "Healthcare RCM"]
+      },
+      {
+        id: "conifer",
+        role: "Architect / Senior BI Developer / Lead BI Developer / BI Administrator",
+        company: "Conifer Health Solutions",
+        location: "Tinley Park, IL, USA",
+        dates: "04/2015 â€“ 11/2021",
+        duration: "6 yrs 8 mos",
+        summary: "Built and led BI engineering capabilities over nearly seven years across enterprise data warehousing, HIPAA-compliant data protection, audit readiness, and zero-downtime platform migrations.",
+        highlights: [
+          { lead: "Team Leadership", detail: "Managed and mentored a BI developer team for 4 years, leading architecture design sessions, peer code reviews, and delivery standards.", tags: ["Leadership & Commercials"] },
+          { lead: "Enterprise Data Warehouse", detail: "Partnered with client DBA teams to architect an Oracle-based Enterprise Data Warehouse and governed Cognos reporting platform.", tags: ["Cloud & Data"] },
+          { lead: "PII / PHI Protection & HIPAA", detail: "Identified and protected PII and PHI data elements strictly in line with HIPAA compliance requirements.", tags: ["Pharma & Governance"] },
+          { lead: "Data Analysis & Audit Compliance", detail: "Analyzed claims and billing data, resolved reconciliation discrepancies, and supported audit compliance for revenue capture and governance.", tags: ["Pharma & Governance"] },
+          { lead: "Zero-Downtime BI Delivery", detail: "Built Tableau dashboards and migrated them to Power BI; decommissioned legacy systems converting Cognos reports to GE Informatics, Power BI, and MicroStrategy with zero operational downtime.", tags: ["BI Modernization"] }
+        ],
+        stack: ["Oracle EDW", "Cognos", "Power BI", "Tableau", "MicroStrategy", "HIPAA", "PII / PHI", "Audit Support"]
+      },
+      {
+        id: "upen",
+        role: "Consultant / Senior BI Developer",
+        company: "Upen Group Inc.",
+        location: "Irving, TX, USA",
+        dates: "05/2008 â€“ 04/2015",
+        duration: "7 yrs",
+        clients: "Nike Â· BNY Mellon Â· Concentra Â· Mott Community College",
+        summary: "Delivered end-to-end enterprise BI solutions and reporting architectures across retail, financial services, healthcare, and higher education.",
+        highlights: [
+          { lead: "Multi-Industry Enterprise Delivery", detail: "Designed and implemented Cognos and enterprise reporting platforms for major organizations including Nike, BNY Mellon, Concentra, and Mott Community College.", tags: ["BI Modernization", "Leadership & Commercials"] }
+        ],
+        stack: ["Cognos", "Enterprise Reporting", "Retail", "Financial Services", "Healthcare"]
+      }
+    ];
+
+    const FOCUS_AREAS = ["All", "Pharma & Governance", "Cloud & Data", "BI Modernization", "Leadership & Commercials"];
+
+    // Sticky header border
+    const header = document.getElementById("site-header");
+    const syncHeader = () => header.classList.toggle("scrolled", window.scrollY > 12);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+
+    // Mobile drawer
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.innerHTML = open ? "&times;" : "&#9776;";
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = "&#9776;";
+      });
+    });
+
+    // Architecture Explorer
+    let activeTierId = "governance";
+    function renderArchitecture() {
+      const tierList = document.getElementById("tier-list");
+      const tierPanel = document.getElementById("tier-panel");
+      tierList.innerHTML = ARCHITECTURE_TIERS.map((tier, i) => `
+        <button type="button" role="tab" aria-selected="${tier.id === activeTierId}" class="tier-btn ${tier.id === activeTierId ? "active" : ""}" data-tier="${tier.id}">
+          <span class="tier-left">
+            <span class="tier-idx">${tier.index}</span>
+            <span class="tier-label">${tier.label}</span>
+          </span>
+          <span class="tier-count">${tier.components.length} items</span>
+        </button>
+        ${i < ARCHITECTURE_TIERS.length - 1 ? '<div class="tier-arrow" aria-hidden="true">&#8595;</div>' : ""}
+      `).join("");
+
+      const active = ARCHITECTURE_TIERS.find((t) => t.id === activeTierId) || ARCHITECTURE_TIERS[0];
+      tierPanel.innerHTML = `
+        <div class="tier-panel-meta">
+          <span class="tier-context">${active.clientContext}</span>
+          <span class="mono tabular" style="color:var(--ink-muted);">Layer ${active.index}</span>
+        </div>
+        <p class="tier-summary">${active.summary}</p>
+        <p class="tier-components">${active.components.join(" &middot; ")}</p>
+        <ul class="tier-proofs">
+          ${active.proofPoints.map((p) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span>${p}</span></li>`).join("")}
+        </ul>
+      `;
+
+      tierList.querySelectorAll(".tier-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTierId = btn.dataset.tier;
+          renderArchitecture();
+        });
+      });
+    }
+    renderArchitecture();
+
+    // Capabilities Filter
+    let activeCapFilter = "All";
+    function renderCapabilities() {
+      const bar = document.getElementById("cap-filters");
+      bar.innerHTML = FOCUS_AREAS.map((f) => `
+        <button type="button" role="tab" aria-selected="${f === activeCapFilter}" class="filter-btn ${f === activeCapFilter ? "active" : ""}" data-cap="${f}">${f}</button>
+      `).join("");
+      bar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeCapFilter = b.dataset.cap;
+          renderCapabilities();
+        });
+      });
+
+      const items = activeCapFilter === "All" ? COMPETENCIES : COMPETENCIES.filter((c) => c.domain === activeCapFilter);
+      document.getElementById("comp-grid").innerHTML = items.map((c) => `
+        <div class="card">
+          <div>
+            <div class="card-meta">
+              <span class="idx">${c.index}</span>
+              <span class="dom">${c.domain}</span>
+            </div>
+            <h3>${c.title}</h3>
+            <p>${c.description}</p>
+          </div>
+          <ul>
+            ${c.capabilities.map((cap) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span>${cap}</span></li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+    renderCapabilities();
+
+    // Migration Table
+    document.getElementById("migration-body").innerHTML = MIGRATIONS.map((m) => `
+      <tr>
+        <td class="src">${m.source}</td>
+        <td class="tgt">&rarr; ${m.target}</td>
+        <td class="sec">${m.sector}</td>
+        <td>${m.scope}</td>
+      </tr>
+    `).join("");
+
+    // Experience Filter & Collapse
+    let activeExpFilter = "All";
+    const collapsedMap = {};
+    function renderExperience() {
+      const bar = document.getElementById("exp-filters");
+      bar.innerHTML = FOCUS_AREAS.map((f) => `
+        <button type="button" role="tab" aria-selected="${f === activeExpFilter}" class="filter-btn ${f === activeExpFilter ? "active" : ""}" data-exp="${f}">${f}</button>
+      `).join("");
+      bar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeExpFilter = b.dataset.exp;
+          Object.keys(collapsedMap).forEach((k) => delete collapsedMap[k]);
+          renderExperience();
+        });
+      });
+
+      const filtered = EXPERIENCES.map((e) => ({
+        ...e,
+        matching: activeExpFilter === "All" ? e.highlights : e.highlights.filter((h) => h.tags.includes(activeExpFilter))
+      })).filter((e) => activeExpFilter === "All" || e.matching.length > 0);
+
+      const totalHighlights = filtered.reduce((sum, e) => sum + e.matching.length, 0);
+      document.getElementById("exp-count").textContent = `${filtered.length} roles Â· ${totalHighlights} highlights`;
+
+      const list = document.getElementById("exp-list");
+      list.innerHTML = filtered.map((e) => {
+        const isCollapsed = Boolean(collapsedMap[e.id]);
+        return `
+          <article class="exp-item">
+            <div>
+              <p class="exp-dates tabular">${e.dates}</p>
+              <h3 class="exp-company">${e.company}</h3>
+              <p class="exp-loc">${e.location} &middot; ${e.duration}</p>
+              ${e.clients ? `<p class="exp-clients"><strong>Key accounts:</strong> ${e.clients}</p>` : ""}
+            </div>
+            <div>
+              <div class="exp-role-row">
+                <h4 class="exp-role">${e.role}</h4>
+                <button type="button" class="collapse-btn" data-toggle="${e.id}" aria-expanded="${!isCollapsed}">
+                  ${isCollapsed ? "Expand &#9662;" : "Collapse &#9652;"}
+                </button>
+              </div>
+              <p class="exp-summary">${e.summary}</p>
+              <div class="exp-details ${isCollapsed ? "hidden" : ""}">
+                <ul class="exp-list">
+                  ${e.matching.map((h) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span><strong>${h.lead}:</strong> ${h.detail}</span></li>`).join("")}
+                </ul>
+                <p class="exp-stack"><strong>Focus &amp; stack:</strong> ${e.stack.join(" &middot; ")}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggle;
+          collapsedMap[id] = !collapsedMap[id];
+          renderExperience();
+        });
+      });
+    }
+    renderExperience();
+
+    // Contact Modal
+    const modal = document.getElementById("contact-modal");
+    const openModal = () => {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      mobileDrawer.classList.remove("open");
+    };
+    const closeModal = () => {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll("[data-open-contact]").forEach((b) => b.addEventListener("click", openModal));
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    // One-click Copy
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const original = btn.textContent;
+          btn.textContent = "Copied";
+          btn.style.color = "var(--accent)";
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.style.color = "";
+          }, 1800);
+        } catch {}
+      });
+    });
+  </script>
 </body>
 </html>
