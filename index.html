@@ -17,24 +17,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --canvas: #f7f8f7;
+      --canvas: #fdfaf5;
       --surface: #ffffff;
-      --surface-subtle: #eff2f0;
-      --ink: #141c1a;
-      --ink-secondary: #43504c;
-      --ink-muted: #64736e;
-      --hairline: #dce2df;
-      --hairline-strong: #c2cbc7;
-      --accent: #0f5c46;
-      --accent-hover: #0a4635;
-      --accent-tint: #ebf3f0;
-      --bronze: #9a5b25;
-      --font-display: "Fraunces", Georgia, serif;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --hairline: rgba(15, 23, 42, 0.09);
+      --cobalt: #1d4ed8;
+      --sapphire: #0f2c64;
+      --teal: #0d9488;
+      --coral: #e14d2a;
+      --amber: #d97706;
+      --indigo: #4338ca;
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
       --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
       --container: 1160px;
@@ -54,24 +54,46 @@
 
     body {
       background-color: var(--canvas);
+      background-image:
+        radial-gradient(ellipse 55% 42% at 6% 8%, rgba(254, 215, 170, 0.52) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 92% 10%, rgba(191, 219, 254, 0.58) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 40% at 82% 54%, rgba(153, 246, 228, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 48% 40% at 12% 72%, rgba(221, 214, 254, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 42% 35% at 50% 94%, rgba(254, 240, 138, 0.34) 0%, transparent 65%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.5;
       overflow-x: hidden;
     }
 
-    h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+    h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; color: var(--sapphire); }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--font-mono); }
 
-    .container {
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 24px;
+    .headline-highlight {
+      background: linear-gradient(110deg, #1d4ed8 0%, #0d9488 55%, #e14d2a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
+    .studio-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px -14px rgba(15, 44, 100, 0.14);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .studio-card:hover {
+      border-color: rgba(29, 78, 216, 0.24);
+      box-shadow: 0 16px 36px -14px rgba(15, 44, 100, 0.18);
+    }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
     @media (min-width: 1024px) { .container { padding: 0 32px; } }
 
     /* Header */
@@ -79,49 +101,22 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--canvas);
+      background: transparent;
       border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     header.scrolled {
-      background: rgba(247, 248, 247, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom-color: var(--hairline);
+      box-shadow: 0 4px 16px -8px rgba(15, 44, 100, 0.12);
     }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      height: 64px;
-    }
-    .brand {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 28px;
-    }
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 8px;
-      text-decoration-color: rgba(15, 92, 70, 0.6);
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 64px; }
+    .brand { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; color: var(--sapphire); letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+    .nav-links { display: none; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--ink-secondary); white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 8px; text-decoration-color: rgba(225, 77, 42, 0.7); }
     .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
     .btn {
@@ -129,123 +124,62 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 10px 18px;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, border-color 0.15s ease;
     }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--hairline);
+    .btn-primary {
+      background: linear-gradient(120deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.52);
     }
-    .btn-secondary:hover { border-color: var(--hairline-strong); background: var(--surface-subtle); }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 28px -10px rgba(13, 148, 136, 0.5); }
+    .btn-secondary { background: #ffffff; color: var(--sapphire); border: 1px solid var(--hairline); box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12); }
+    .btn-secondary:hover { border-color: rgba(29, 78, 216, 0.4); background: #eff6ff; }
     .btn-text { color: var(--ink-secondary); padding: 10px 12px; }
-    .btn-text:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .btn-text:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
     .btn-lg { padding: 12px 20px; }
 
-    .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      background: var(--surface);
-    }
-    .mobile-drawer {
-      display: none;
-      border-top: 1px solid var(--hairline);
-      background: var(--surface);
-      padding: 16px 24px;
-    }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--hairline); border-radius: 8px; background: #ffffff; }
+    .mobile-drawer { display: none; border-top: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); padding: 16px 24px; }
     .mobile-drawer.open { display: block; }
-    .mobile-drawer a {
-      display: block;
-      padding: 10px 0;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      border-bottom: 1px solid var(--hairline);
-    }
+    .mobile-drawer a { display: block; padding: 10px 0; font-size: 0.9rem; font-weight: 500; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline); }
     .mobile-drawer a:last-of-type { border-bottom: none; }
 
-    @media (min-width: 768px) {
-      .nav-links { display: flex; }
-      .menu-btn, .mobile-drawer { display: none !important; }
-    }
+    @media (min-width: 768px) { .nav-links { display: flex; } .menu-btn, .mobile-drawer { display: none !important; } }
     .nav-cta-desktop { display: none; }
     @media (min-width: 640px) { .nav-cta-desktop { display: inline-flex; } }
 
     /* Hero */
     .hero { padding: 48px 0 64px; }
     @media (min-width: 1024px) { .hero { padding: 64px 0 80px; } }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      align-items: stretch;
-    }
-    @media (min-width: 1024px) {
-      .hero-grid { grid-template-columns: 7fr 5fr; gap: 48px; }
-    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: stretch; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: 48px; } }
     .hero-left { display: flex; flex-direction: column; justify-content: center; }
-    .kicker { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
-    .hero h1 {
-      margin-top: 20px;
-      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      max-width: 16ch;
-    }
-    .hero-lead {
-      margin-top: 24px;
-      font-size: 1.0625rem;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-      max-width: 58ch;
-    }
-    .hero-keywords {
-      margin-top: 16px;
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-    .hero-actions {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
+    .kicker { font-size: 0.875rem; font-weight: 600; color: var(--coral); }
+    .hero h1 { margin-top: 20px; font-size: clamp(2.5rem, 4.6vw, 4rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; max-width: 18ch; }
+    .hero-lead { margin-top: 24px; font-size: 1.0625rem; line-height: 1.68; color: var(--ink-secondary); max-width: 58ch; }
+    .hero-keywords { margin-top: 16px; font-size: 0.8125rem; color: var(--ink-muted); line-height: 1.6; }
+    .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
-    /* Architecture Blueprint */
+    /* Bold Royal Sapphire Blueprint */
     .blueprint {
+      background: linear-gradient(155deg, #0b224f 0%, #173c8a 52%, #0e6b78 100%);
+      box-shadow: 0 24px 50px -18px rgba(15, 44, 100, 0.48);
+      border-radius: 24px;
+      padding: 24px;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 24px;
       height: 100%;
     }
     @media (min-width: 640px) { .blueprint { padding: 32px; } }
-    .blueprint-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .blueprint-head h2 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+    .blueprint-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .blueprint-head h2 { color: #ffffff; font-size: 1.125rem; font-weight: 600; }
     .tier-list { margin-top: 20px; display: flex; flex-direction: column; }
     .tier-btn {
       width: 100%;
@@ -255,389 +189,198 @@
       gap: 16px;
       text-align: left;
       padding: 12px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline);
-      background: rgba(247, 248, 247, 0.7);
-      color: var(--ink-secondary);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #dbeafe;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .tier-btn:hover { border-color: var(--hairline-strong); background: var(--surface-subtle); }
-    .tier-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-tint);
-      color: var(--ink);
-    }
+    .tier-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); }
+    .tier-btn.active { background: #ffffff; border-color: #ffffff; color: var(--sapphire); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.35); }
     .tier-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .tier-idx { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); }
-    .tier-btn.active .tier-idx { color: var(--accent); font-weight: 500; }
+    .tier-idx { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
     .tier-label { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tier-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); white-space: nowrap; }
-    .tier-btn.active .tier-count { color: var(--accent); }
-    .tier-arrow {
-      text-align: center;
-      color: var(--hairline-strong);
-      font-size: 0.75rem;
-      line-height: 1;
-      padding: 5px 0;
-      user-select: none;
-    }
-    .tier-panel {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--hairline);
-    }
-    .tier-panel-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.75rem;
-    }
-    .tier-context { color: var(--accent); font-weight: 500; }
-    .tier-summary { margin-top: 8px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
-    .tier-components { margin-top: 12px; font-size: 0.75rem; line-height: 1.6; color: var(--ink-muted); }
-    .tier-proofs {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--hairline);
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .tier-proofs li {
-      display: flex;
-      gap: 10px;
-      font-size: 0.75rem;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-    }
-    .dash { color: var(--accent); flex-shrink: 0; }
+    .tier-count { font-family: var(--font-mono); font-size: 0.7rem; white-space: nowrap; opacity: 0.8; }
+    .tier-arrow { text-align: center; color: rgba(255, 255, 255, 0.35); font-size: 0.75rem; padding: 5px 0; user-select: none; }
+    .tier-panel { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .tier-panel-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 0.75rem; }
+    .tier-summary { margin-top: 8px; font-size: 0.875rem; line-height: 1.6; color: rgba(239, 246, 255, 0.92); }
+    .tier-components { margin-top: 12px; font-size: 0.75rem; line-height: 1.6; color: rgba(191, 219, 254, 0.85); }
+    .tier-proofs { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.16); list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tier-proofs li { display: flex; gap: 10px; font-size: 0.75rem; line-height: 1.6; color: rgba(239, 246, 255, 0.92); }
 
-    /* Metrics Strip */
-    .metrics {
-      margin-top: 56px;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      padding: 32px 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px 24px;
-    }
+    /* Metrics */
+    .metrics { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (min-width: 640px) { .metrics { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 1024px) { .metrics { grid-template-columns: repeat(5, 1fr); } }
+    .metric-card { border-radius: 16px; border: 1px solid var(--hairline); padding: 20px; box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.1); transition: transform 0.18s ease; }
+    .metric-card:hover { transform: translateY(-2px); }
     .metric-val { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; }
-    .metric-label { margin-top: 6px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .metric-label { margin-top: 6px; font-size: 0.875rem; font-weight: 700; color: var(--sapphire); }
     .metric-ctx { margin-top: 2px; font-size: 0.75rem; color: var(--ink-muted); }
 
     /* Sections */
-    .section {
-      padding: 72px 0;
-      border-top: 1px solid var(--hairline);
-    }
-    .section.no-border { border-top: none; }
+    .section { padding: 72px 0; border-top: 1px solid var(--hairline); }
+    .section.no-border { border-top: none; padding-top: 32px; }
     @media (min-width: 1024px) { .section { padding: 92px 0; } }
-    .section h2 {
-      font-size: clamp(1.875rem, 3vw, 2.25rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .section-desc {
-      margin-top: 12px;
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-      max-width: 62ch;
-    }
-    .section-top {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    @media (min-width: 1024px) {
-      .section-top { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-    }
+    .section h2 { font-size: clamp(1.875rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; }
+    .section-desc { margin-top: 12px; font-size: 1rem; line-height: 1.65; color: var(--ink-secondary); max-width: 62ch; }
+    .section-top { display: flex; flex-direction: column; gap: 24px; }
+    @media (min-width: 1024px) { .section-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
 
     /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    @media (min-width: 1024px) { .about-grid { grid-template-columns: 4fr 8fr; gap: 48px; } }
+    .about-card { border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 1024px) { .about-card { grid-template-columns: 4fr 8fr; gap: 48px; padding: 40px; } }
     .about-body { display: flex; flex-direction: column; gap: 20px; }
-    .about-body p { font-size: 1.03125rem; line-height: 1.72; color: var(--ink-secondary); max-width: 68ch; }
-    .about-clients {
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 32px;
-      font-size: 0.875rem;
-      color: var(--ink-muted);
-    }
-    .about-clients strong { color: var(--ink); font-weight: 600; }
+    .about-body p { font-size: 1rem; line-height: 1.75; color: var(--ink-secondary); max-width: 68ch; }
+    .about-clients { padding-top: 16px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 0.875rem; color: var(--ink-muted); }
 
     /* Filters */
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .filter-btn {
       padding: 7px 13px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: 600;
       border: 1px solid var(--hairline);
-      background: var(--surface);
+      background: #ffffff;
       color: var(--ink-secondary);
       white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .filter-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
-    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .filter-btn:hover { color: var(--cobalt); border-color: rgba(29, 78, 216, 0.35); }
+    .filter-btn.active { background: linear-gradient(120deg, #1d4ed8 0%, #0d9488 100%); border-color: transparent; color: #ffffff; box-shadow: 0 8px 18px -8px rgba(29, 78, 216, 0.5); }
 
     /* Capabilities */
-    .comp-grid {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
+    .comp-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
     @media (min-width: 768px) { .comp-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .comp-grid { grid-template-columns: repeat(3, 1fr); } }
     .card {
-      background: var(--surface);
+      border-radius: 16px;
       border: 1px solid var(--hairline);
-      border-radius: 12px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.15s ease;
+      box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover { border-color: var(--hairline-strong); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(15, 44, 100, 0.18); }
     .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.75rem; }
-    .card-meta .idx { font-family: var(--font-mono); color: var(--accent); }
+    .card-meta .idx { font-family: var(--font-mono); font-weight: 600; }
     .card-meta .dom { color: var(--ink-muted); }
-    .card h3 { margin-top: 16px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+    .card h3 { margin-top: 16px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
     .card p { margin-top: 10px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
-    .card ul {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .card ul { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hairline); list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .card ul li { display: flex; gap: 8px; font-size: 0.75rem; line-height: 1.6; color: var(--ink-secondary); }
 
     /* Migration Table */
-    .table-block { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--hairline); }
-    .table-head { display: flex; flex-direction: column; gap: 6px; }
+    .table-card { margin-top: 56px; border-radius: 16px; padding: 24px; }
+    @media (min-width: 640px) { .table-card { padding: 32px; } }
+    .table-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); }
     @media (min-width: 640px) { .table-head { flex-direction: row; align-items: baseline; justify-content: space-between; } }
-    .table-head h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-    .table-wrap { margin-top: 24px; overflow-x: auto; }
+    .table-head h3 { font-size: 1.5rem; font-weight: 700; }
+    .table-wrap { margin-top: 8px; overflow-x: auto; }
     table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
-    th {
-      padding: 12px 16px 12px 0;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--hairline);
-    }
-    td {
-      padding: 16px 16px 16px 0;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      border-bottom: 1px solid var(--hairline);
-      vertical-align: top;
-    }
-    td.src { font-weight: 500; color: var(--ink); white-space: nowrap; }
-    td.tgt { font-weight: 500; color: var(--accent); white-space: nowrap; }
+    th { padding: 14px 16px 14px 0; font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); border-bottom: 1px solid var(--hairline); }
+    td { padding: 16px 16px 16px 0; font-size: 0.875rem; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    td.src { font-weight: 600; color: var(--sapphire); white-space: nowrap; }
+    td.tgt { font-weight: 600; color: var(--cobalt); white-space: nowrap; }
     td.sec { color: var(--ink-muted); white-space: nowrap; }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.7); }
+    tbody tr:hover { background: rgba(239, 246, 255, 0.55); }
 
     /* Experience */
     .exp-filter-wrap { margin-top: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
-    .exp-item {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-    @media (min-width: 1024px) { .exp-item { grid-template-columns: 4fr 8fr; gap: 40px; } }
-    .exp-dates { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--accent); }
-    .exp-company { margin-top: 8px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+    .exp-stack-list { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .exp-item { border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 1024px) { .exp-item { grid-template-columns: 4fr 8fr; gap: 40px; padding: 32px; } }
+    .exp-meta-box { border-radius: 12px; padding: 20px; }
+    .exp-dates { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; }
+    .exp-company { margin-top: 8px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--sapphire); }
     .exp-loc { margin-top: 4px; font-size: 0.875rem; color: var(--ink-muted); }
-    .exp-clients { margin-top: 12px; font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.5; }
-    .exp-clients strong { color: var(--ink); font-weight: 600; }
+    .exp-clients { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.5; }
     .exp-role-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .exp-role { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
-    .collapse-btn {
-      padding: 6px 10px;
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      background: var(--surface);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .collapse-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .exp-role { font-size: 1.125rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .collapse-btn { padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 8px; background: #ffffff; font-size: 0.75rem; font-weight: 500; color: var(--ink-secondary); white-space: nowrap; flex-shrink: 0; }
+    .collapse-btn:hover { color: var(--cobalt); border-color: rgba(29, 78, 216, 0.35); }
     .exp-summary { margin-top: 12px; font-size: 0.9375rem; line-height: 1.65; color: var(--ink-secondary); }
     .exp-list { margin-top: 24px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
     .exp-list li { display: flex; gap: 12px; font-size: 0.875rem; line-height: 1.65; color: var(--ink-secondary); }
     .exp-list strong { color: var(--ink); font-weight: 600; }
-    .exp-stack {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-    .exp-stack strong { color: var(--ink-secondary); font-weight: 500; }
+    .exp-stack { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 0.75rem; color: var(--ink-muted); line-height: 1.6; }
     .exp-details.hidden { display: none; }
 
     /* Awards */
     .awards-grid { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
     @media (min-width: 768px) { .awards-grid { grid-template-columns: repeat(2, 1fr); } }
-    .award-card {
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 32px;
-    }
-    .award-issuer { font-size: 0.75rem; font-weight: 500; color: var(--bronze); }
-    .award-card h3 { margin-top: 16px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-    .award-sub { margin-top: 4px; font-size: 0.875rem; font-weight: 500; color: var(--ink-secondary); }
-    .award-desc { margin-top: 16px; font-size: 0.875rem; line-height: 1.65; color: var(--ink-secondary); }
+    .award-card { border-radius: 16px; padding: 32px; transition: transform 0.2s ease; }
+    .award-card:hover { transform: translateY(-2px); }
+    .award-solar { background: linear-gradient(140deg, #fffbeb 0%, #fef3c7 62%, #fed7aa 100%); border: 1px solid rgba(217, 119, 6, 0.25); box-shadow: 0 16px 34px -16px rgba(180, 83, 9, 0.22); }
+    .award-cerulean { background: linear-gradient(140deg, #eff6ff 0%, #dbeafe 62%, #ccfbf1 100%); border: 1px solid rgba(29, 78, 216, 0.22); box-shadow: 0 16px 34px -16px rgba(29, 78, 216, 0.2); }
+    .award-card h3 { margin-top: 18px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+    .award-sub { margin-top: 4px; font-size: 0.875rem; font-weight: 600; color: #334155; }
+    .award-desc { margin-top: 16px; font-size: 0.875rem; line-height: 1.65; color: #334155; }
 
-    /* Education & Credentials */
-    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+    /* Education */
+    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
     @media (min-width: 1024px) { .edu-grid { grid-template-columns: 5fr 7fr; } }
-    .edu-list { margin-top: 32px; border-top: 1px solid var(--hairline); }
-    .edu-row { padding: 24px 0; border-bottom: 1px solid var(--hairline); }
-    .edu-row h3 { font-size: 1.25rem; font-weight: 600; }
-    .edu-inst { margin-top: 4px; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+    .edu-card { border-radius: 16px; padding: 32px; }
+    .edu-list { margin-top: 24px; }
+    .edu-row { padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+    .edu-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-row h3 { font-size: 1.25rem; font-weight: 700; }
+    .edu-inst { margin-top: 4px; font-size: 0.875rem; font-weight: 600; color: var(--teal); }
     .edu-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-secondary); }
-    .cred-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-    @media (min-width: 640px) {
-      .cred-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; }
-    }
-    .cred-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .cred-row { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+    .cred-row:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (min-width: 640px) { .cred-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; } }
+    .cred-title { font-size: 1rem; font-weight: 600; color: var(--sapphire); }
     .cred-issuer { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
-    .cred-type { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); white-space: nowrap; }
+    .cred-type { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
 
     /* Closing CTA */
     .cta-box {
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      border-radius: 12px;
+      background: linear-gradient(125deg, #0b224f 0%, #1d4ed8 55%, #0d9488 100%);
+      box-shadow: 0 24px 54px -20px rgba(15, 44, 100, 0.42);
+      border-radius: 24px;
       padding: 36px;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 28px;
     }
-    @media (min-width: 1024px) {
-      .cta-box { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px; }
-    }
-    .cta-box h2 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); font-weight: 600; letter-spacing: -0.02em; }
-    .cta-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: var(--ink-muted); }
-    .cta-links a:hover { color: var(--accent); }
+    @media (min-width: 1024px) { .cta-box { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px; } }
+    .cta-box h2 { color: #ffffff; font-size: clamp(1.5rem, 2.5vw, 1.875rem); font-weight: 700; }
+    .cta-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 0.875rem; color: #99f6e4; }
+    .cta-links a:hover { color: #ffffff; }
     .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
 
     /* Footer */
     footer { border-top: 1px solid var(--hairline); }
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 32px 0;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-    @media (min-width: 640px) {
-      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
+    .footer-inner { display: flex; flex-direction: column; gap: 16px; padding: 32px 0; font-size: 0.75rem; color: var(--ink-muted); }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
     .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a:hover { color: var(--ink); }
+    .footer-links a:hover { color: var(--cobalt); }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(20, 28, 26, 0.42);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 44, 100, 0.45); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 512px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
-    }
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .modal-head h2 { margin-top: 4px; font-size: 1.5rem; font-weight: 600; }
-    .close-btn {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      color: var(--ink-secondary);
-      font-size: 1.125rem;
-    }
-    .close-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .modal { width: 100%; max-width: 512px; background: #ffffff; border: 1px solid var(--hairline); border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(15, 44, 100, 0.28); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+    .modal-head h2 { margin-top: 4px; font-size: 1.5rem; font-weight: 700; }
+    .close-btn { width: 38px; height: 38px; border: 1px solid var(--hairline); border-radius: 8px; color: var(--ink-secondary); font-size: 1.125rem; }
+    .close-btn:hover { color: var(--cobalt); border-color: rgba(29, 78, 216, 0.35); }
     .modal-list { margin-top: 20px; border-top: 1px solid var(--hairline); }
-    .modal-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
+    .modal-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
     .modal-label { font-size: 0.75rem; color: var(--ink-muted); }
-    .modal-val { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
-    .copy-btn {
-      padding: 6px 12px;
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-    }
-    .copy-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .modal-val { font-size: 0.875rem; font-weight: 600; color: var(--sapphire); }
+    .copy-btn { padding: 6px 12px; border: 1px solid var(--hairline); border-radius: 8px; font-size: 0.75rem; font-weight: 500; color: var(--ink-secondary); white-space: nowrap; }
+    .copy-btn:hover { color: var(--cobalt); border-color: rgba(29, 78, 216, 0.35); }
     .modal-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
     .modal-actions .btn { flex: 1; min-width: 150px; }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; } }
   </style>
 </head>
 <body>
@@ -667,13 +410,12 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-left">
             <p class="kicker">Data &amp; Analytics Leader &middot; Pharma &amp; Healthcare &middot; Hyderabad, India</p>
-            <h1>Trusted Pharma Data &amp; Enterprise BI Modernization</h1>
+            <h1>Trusted Pharma Data &amp; <span class="headline-highlight">Enterprise BI Modernization</span></h1>
             <p class="hero-lead">
               Eighteen years turning complex legacy reporting estates into governed Power BI, Microsoft Fabric, and Databricks platforms&mdash;leading multi-team pharma programs under GxP and HIPAA rigor.
             </p>
@@ -681,7 +423,6 @@
               Data Quality &middot; Reconciliation &middot; Veeva Data &middot; Data Governance &middot; Snowflake &middot; Databricks &middot; Power BI &amp; Fabric
             </p>
             <div class="hero-actions">
-              <!-- Replace href below with your resume PDF filename inside your GitHub repository -->
               <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-primary btn-lg">Download Resume</a>
               <button type="button" class="btn btn-secondary btn-lg" data-open-contact>Contact Details</button>
               <a href="https://www.linkedin.com/in/ram-samudrala" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-lg">LinkedIn &#8599;</a>
@@ -692,7 +433,7 @@
             <div>
               <div class="blueprint-head">
                 <h2>Delivery Architecture Blueprint</h2>
-                <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">4-Tier Model</span>
+                <span class="mono" style="font-size:0.75rem;color:#99f6e4;">4-Tier Model</span>
               </div>
               <div class="tier-list" id="tier-list" role="tablist" aria-label="Architecture layers"></div>
             </div>
@@ -701,28 +442,28 @@
         </div>
 
         <div class="metrics">
-          <div>
-            <div class="metric-val tabular">18+</div>
+          <div class="metric-card" style="background:linear-gradient(140deg,#eff6ff,#ffffff);">
+            <div class="metric-val tabular" style="color:var(--cobalt);">18+</div>
             <div class="metric-label">Years Experience</div>
             <div class="metric-ctx">Analytics, EDW &amp; BI delivery</div>
           </div>
-          <div>
-            <div class="metric-val tabular">20+</div>
+          <div class="metric-card" style="background:linear-gradient(140deg,#f0fdfa,#ffffff);">
+            <div class="metric-val tabular" style="color:var(--teal);">20+</div>
             <div class="metric-label">Engineers Led</div>
             <div class="metric-ctx">Two cross-functional pharma teams</div>
           </div>
-          <div>
-            <div class="metric-val tabular">10+</div>
+          <div class="metric-card" style="background:linear-gradient(140deg,#eef2ff,#ffffff);">
+            <div class="metric-val tabular" style="color:var(--indigo);">10+</div>
             <div class="metric-label">Years of Power BI</div>
             <div class="metric-ctx">Semantic models, RLS &amp; self-service</div>
           </div>
-          <div>
-            <div class="metric-val tabular">CHF 1.5M</div>
+          <div class="metric-card" style="background:linear-gradient(140deg,#fffbeb,#ffffff);">
+            <div class="metric-val tabular" style="color:var(--amber);">CHF 1.5M</div>
             <div class="metric-label">Annual P&amp;L Owned</div>
             <div class="metric-ctx">Novartis &amp; Sandoz delivery</div>
           </div>
-          <div>
-            <div class="metric-val tabular">$0.52M</div>
+          <div class="metric-card" style="background:linear-gradient(140deg,#fff7ed,#ffffff);">
+            <div class="metric-val tabular" style="color:var(--coral);">$0.52M</div>
             <div class="metric-label">2025 RFP Win TCV</div>
             <div class="metric-ctx">100% win rate (3 of 3 proposals)</div>
           </div>
@@ -730,39 +471,39 @@
       </div>
     </section>
 
-    <!-- About -->
     <section id="about" class="section no-border">
-      <div class="container about-grid">
-        <div>
-          <h2>Executive Profile</h2>
-          <p class="section-desc" style="font-size:0.875rem;">
-            Bridging scientific discipline, enterprise cloud engineering, and accountable program delivery for regulated life sciences clients.
-          </p>
-        </div>
-        <div class="about-body">
-          <p>
-            Data and analytics leader and platform architect with 18+ years of experience driving enterprise analytics transformation, BI modernization, and multi-team delivery, including 10+ years of hands-on Power BI depth.
-          </p>
-          <p>
-            Currently leads two cross-functional teams (20+ resources) at Cognizant for global pharma clients Novartis and Sandoz&mdash;including work on Veeva data&mdash;owning end-to-end delivery, estimation, SOWs, hiring, and annual revenue responsibility of roughly CHF 1.5M.
-          </p>
-          <p>
-            Experienced in QC checks, reconciliation, validation, data masking, and PII/PHI protection across every employer, operating strictly within GxP and HIPAA environments. Holds a Ph.D. in Chemistry and certifications in Microsoft Fabric and Databricks.
-          </p>
-          <div class="about-clients">
-            <span><strong>Current Clients:</strong> Novartis &amp; Sandoz</span>
-            <span><strong>Prior Enterprise Accounts:</strong> Nike &middot; BNY Mellon &middot; Concentra</span>
+      <div class="container">
+        <div class="studio-card about-card">
+          <div>
+            <h2>Executive <span class="headline-highlight">Profile</span></h2>
+            <p class="section-desc" style="font-size:0.875rem;">
+              Bridging scientific discipline, enterprise cloud engineering, and accountable program delivery for regulated life sciences clients.
+            </p>
+          </div>
+          <div class="about-body">
+            <p>
+              Data and analytics leader and platform architect with 18+ years of experience driving enterprise analytics transformation, BI modernization, and multi-team delivery, including 10+ years of hands-on Power BI depth.
+            </p>
+            <p>
+              Currently leads two cross-functional teams (20+ resources) at Cognizant for global pharma clients Novartis and Sandoz&mdash;including work on Veeva data&mdash;owning end-to-end delivery, estimation, SOWs, hiring, and annual revenue responsibility of roughly CHF 1.5M.
+            </p>
+            <p>
+              Experienced in QC checks, reconciliation, validation, data masking, and PII/PHI protection across every employer, operating strictly within GxP and HIPAA environments. Holds a Ph.D. in Chemistry and certifications in Microsoft Fabric and Databricks.
+            </p>
+            <div class="about-clients">
+              <span><strong style="color:var(--cobalt);">Current Clients:</strong> Novartis &amp; Sandoz</span>
+              <span><strong style="color:var(--teal);">Prior Enterprise Accounts:</strong> Nike &middot; BNY Mellon &middot; Concentra</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Capabilities -->
     <section id="capabilities" class="section">
       <div class="container">
         <div class="section-top">
           <div>
-            <h2>Core Capabilities</h2>
+            <h2>Core <span class="headline-highlight">Capabilities</span></h2>
             <p class="section-desc">
               Spanning data stewardship, GxP/HIPAA compliance, cloud lakehouse engineering, self-service Power BI, and multi-team commercial delivery.
             </p>
@@ -771,10 +512,10 @@
         </div>
         <div class="comp-grid" id="comp-grid"></div>
 
-        <div class="table-block">
+        <div class="studio-card table-card">
           <div class="table-head">
             <h3>Platform Modernization Track Record</h3>
-            <span style="font-size:0.75rem;color:var(--ink-muted);">Legacy reporting &amp; workflow conversions delivered in production</span>
+            <span style="font-size:0.75rem;font-weight:500;color:var(--teal);">Legacy reporting &amp; workflow conversions delivered in production</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -793,37 +534,35 @@
       </div>
     </section>
 
-    <!-- Experience -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-top">
           <div>
-            <h2>Professional Experience</h2>
+            <h2>Professional <span class="headline-highlight">Experience</span></h2>
             <p class="section-desc">
               Eighteen years of progressive architecture and delivery leadership across global pharmaceuticals, US healthcare revenue cycle, financial services, and retail.
             </p>
           </div>
-          <span class="mono tabular" id="exp-count" style="font-size:0.75rem;color:var(--ink-muted);white-space:nowrap;"></span>
+          <span class="mono tabular" id="exp-count" style="font-size:0.75rem;font-weight:500;color:var(--cobalt);white-space:nowrap;"></span>
         </div>
         <div class="exp-filter-wrap">
           <div class="filter-bar" id="exp-filters" role="tablist" aria-label="Filter experience by focus area"></div>
         </div>
-        <div id="exp-list"></div>
+        <div class="exp-stack-list" id="exp-list"></div>
       </div>
     </section>
 
-    <!-- Honors -->
     <section id="honors" class="section">
       <div class="container">
-        <h2>Honors &amp; Recognition</h2>
+        <h2>Honors &amp; <span style="color:var(--coral);">Key Recognition</span></h2>
         <p class="section-desc">
           Recognized at Cognizant for leadership impact, delivery turnaround, and enterprise BI modernization excellence.
         </p>
         <div class="awards-grid">
-          <div class="award-card">
+          <div class="award-card award-solar">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-              <span class="award-issuer">Cognizant Technology Solutions</span>
-              <span class="mono tabular" style="font-size:0.75rem;color:var(--ink-muted);">2025</span>
+              <span style="font-size:0.75rem;font-weight:600;color:#92400e;">Cognizant Technology Solutions</span>
+              <span class="mono tabular" style="font-size:0.75rem;color:#475569;">2025</span>
             </div>
             <h3>Hyderabad Elixir 2025</h3>
             <div class="award-sub">Champion of Hyderabad</div>
@@ -831,10 +570,10 @@
               Recognized for delivery impact, performance excellence, outstanding leadership, and impactful BI modernization execution across global pharma accounts.
             </p>
           </div>
-          <div class="award-card">
+          <div class="award-card award-cerulean">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-              <span class="award-issuer">Cognizant Technology Solutions</span>
-              <span class="mono tabular" style="font-size:0.75rem;color:var(--ink-muted);">2024&ndash;2025</span>
+              <span style="font-size:0.75rem;font-weight:600;color:var(--cobalt);">Cognizant Technology Solutions</span>
+              <span class="mono tabular" style="font-size:0.75rem;color:#475569;">2024&ndash;2025</span>
             </div>
             <h3>Cheers Award for Excellence in Delivery</h3>
             <div class="award-sub">High-Priority Finance Migration Turnaround</div>
@@ -846,10 +585,9 @@
       </div>
     </section>
 
-    <!-- Education & Credentials -->
     <section id="education" class="section">
       <div class="container edu-grid">
-        <div>
+        <div class="studio-card edu-card">
           <h2>Education</h2>
           <div class="edu-list">
             <div class="edu-row">
@@ -863,49 +601,48 @@
             </div>
           </div>
         </div>
-        <div>
-          <h2>Certifications &amp; Training</h2>
+        <div class="studio-card edu-card">
+          <h2>Certifications &amp; <span class="headline-highlight">Training</span></h2>
           <div class="edu-list">
             <div class="cred-row">
               <div>
                 <div class="cred-title">Microsoft Certified: Fabric Analytics Engineer Associate</div>
                 <div class="cred-issuer">Microsoft</div>
               </div>
-              <span class="cred-type">Certification</span>
+              <span class="cred-type" style="color:var(--teal);">Certification</span>
             </div>
             <div class="cred-row">
               <div>
                 <div class="cred-title">Databricks Certified: Data Engineer Associate</div>
                 <div class="cred-issuer">Databricks</div>
               </div>
-              <span class="cred-type">Certification</span>
+              <span class="cred-type" style="color:var(--teal);">Certification</span>
             </div>
             <div class="cred-row">
               <div>
                 <div class="cred-title">Generative AI Engineering with Databricks and Power BI</div>
                 <div class="cred-issuer">Specialized Workshops</div>
               </div>
-              <span class="cred-type">Training</span>
+              <span class="cred-type" style="color:var(--coral);">Training</span>
             </div>
             <div class="cred-row">
               <div>
                 <div class="cred-title">Machine Learning with Databricks</div>
                 <div class="cred-issuer">Specialized Training</div>
               </div>
-              <span class="cred-type">Training</span>
+              <span class="cred-type" style="color:var(--coral);">Training</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Closing CTA -->
     <section class="section">
       <div class="container">
         <div class="cta-box">
           <div>
             <h2>Ready to discuss data leadership or BI modernization?</h2>
-            <p class="section-desc" style="font-size:0.9375rem;">
+            <p style="margin-top:12px;font-size:0.95rem;color:#dbeafe;">
               Reach out directly by email or phone, or download the latest PDF resume.
             </p>
             <div class="cta-links">
@@ -914,8 +651,8 @@
             </div>
           </div>
           <div class="cta-btns">
-            <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-secondary btn-lg">Resume PDF</a>
-            <button type="button" class="btn btn-primary btn-lg" data-open-contact>Get in Touch</button>
+            <a href="Ramakrishna_Samudrala_Resume.pdf" download class="btn btn-lg" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#fff;">Resume PDF</a>
+            <button type="button" class="btn btn-lg" style="background:#ffffff;color:var(--sapphire);" data-open-contact>Get in Touch</button>
           </div>
         </div>
       </div>
@@ -933,13 +670,12 @@
     </div>
   </footer>
 
-  <!-- Contact Modal -->
   <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-head">
         <div>
-          <p style="font-size:0.75rem;font-weight:500;color:var(--accent);">Hyderabad, India</p>
-          <h2 id="modal-title">Connect with Ramakrishna Samudrala</h2>
+          <p style="font-size:0.75rem;font-weight:600;color:var(--teal);">Hyderabad, India</p>
+          <h2 id="modal-title">Connect with <span class="headline-highlight">Ramakrishna Samudrala</span></h2>
         </div>
         <button type="button" class="close-btn" id="modal-close" aria-label="Close dialog">&times;</button>
       </div>
@@ -977,83 +713,47 @@
 
   <script>
     const ARCHITECTURE_TIERS = [
-      {
-        id: "sources", index: "01", label: "Source & Legacy Systems",
+      { id: "sources", index: "01", label: "Source & Legacy Systems", accent: "#7dd3fc",
         clientContext: "Novartis, Sandoz & US Healthcare RCM",
         summary: "Consolidating regulated commercial, finance, clinical, and revenue-cycle feeds alongside legacy BI estates.",
         components: ["Veeva Data", "Snowflake", "Oracle", "SQL Server", "Salesforce", "SAP S2C / P2P"],
-        proofPoints: [
-          "Work directly with Veeva data on the Sandoz pharma engagement",
-          "Unified Snowflake, SQL Server, Salesforce, and Oracle feeds for Healthcare RCM",
-          "Decommissioned legacy Cognos, Qlik Sense, Spotfire, Tableau, and Crystal Reports estates"
-        ]
-      },
-      {
-        id: "foundation", index: "02", label: "Lakehouse & Engineering",
+        proofPoints: ["Work directly with Veeva data on the Sandoz pharma engagement", "Unified Snowflake, SQL Server, Salesforce, and Oracle feeds for Healthcare RCM", "Decommissioned legacy Cognos, Qlik Sense, Spotfire, Tableau, and Crystal Reports estates"] },
+      { id: "foundation", index: "02", label: "Lakehouse & Engineering", accent: "#5eead4",
         clientContext: "Microsoft Fabric & Databricks Certified",
         summary: "Modernizing pipelines and legacy workflows on medallion lakehouse architecture with federated data governance.",
         components: ["Databricks", "Microsoft Fabric", "Azure Data Platform", "SQL & Python", "ETL / ELT"],
-        proofPoints: [
-          "Lakehouse / Medallion architecture and Data Mesh design patterns",
-          "Converted legacy Alteryx workflows onto Databricks engineering pipelines",
-          "Applied Generative AI workflows with Databricks and Power BI to speed migration delivery"
-        ]
-      },
-      {
-        id: "governance", index: "03", label: "Quality, GxP & Protection",
+        proofPoints: ["Lakehouse / Medallion architecture and Data Mesh design patterns", "Converted legacy Alteryx workflows onto Databricks engineering pipelines", "Applied Generative AI workflows with Databricks and Power BI to speed migration delivery"] },
+      { id: "governance", index: "03", label: "Quality, GxP & Protection", accent: "#fcd34d",
         clientContext: "Regulated Pharma & Healthcare Standards",
         summary: "Embedding verification, reconciliation, privacy controls, and resilience before any dataset reaches stakeholders.",
         components: ["QC & Reconciliation", "GxP Compliance", "HIPAA / PII-PHI", "Data Masking", "Backup & DR"],
-        proofPoints: [
-          "Executed QC checks, reconciliation, and validation across every career engagement",
-          "Generated Copilot dummy data and masked production views prior to Microsoft support sharing",
-          "Migrated high- and medium-criticality GxP applications with audit-ready documentation"
-        ]
-      },
-      {
-        id: "decision", index: "04", label: "Governed Self-Service BI",
+        proofPoints: ["Executed QC checks, reconciliation, and validation across every career engagement", "Generated Copilot dummy data and masked production views prior to Microsoft support sharing", "Migrated high- and medium-criticality GxP applications with audit-ready documentation"] },
+      { id: "decision", index: "04", label: "Governed Self-Service BI", accent: "#fdba74",
         clientContext: "10+ Years Hands-On Power BI Depth",
         summary: "Delivering trusted semantic layers, row-level security, and executive KPIs paired with structured end-user training.",
         components: ["Power BI Semantic Models", "Row-Level Security", "DAX & Power Query", "Finance & RCM KPIs", "Handbooks & Training"],
-        proofPoints: [
-          "Architected Procurement (S2C / P2P) and Finance KPI dashboards with consistent metric definitions",
-          "Delivered C-suite denial rate and cash-flow dashboards for revenue cycle optimization",
-          "Authored architecture handbooks, functional specs, and training programs for end users"
-        ]
-      }
+        proofPoints: ["Architected Procurement (S2C / P2P) and Finance KPI dashboards with consistent metric definitions", "Delivered C-suite denial rate and cash-flow dashboards for revenue cycle optimization", "Authored architecture handbooks, functional specs, and training programs for end users"] }
     ];
 
     const COMPETENCIES = [
-      {
-        index: "01", title: "Data Quality & Stewardship", domain: "Pharma & Governance",
+      { index: "01", title: "Data Quality & Stewardship", domain: "Pharma & Governance", color: "#0d9488", wash: "linear-gradient(145deg,#f0fdfa,#ffffff)",
         description: "Rigorous verification pipelines ensuring reporting accuracy, traceability, and controlled access for sensitive enterprise datasets.",
-        capabilities: ["QC checks, reconciliation & validation", "Data masking & synthetic dummy data (Copilot)", "PII / PHI identification & controlled access"]
-      },
-      {
-        index: "02", title: "Pharma & Compliance", domain: "Pharma & Governance",
+        capabilities: ["QC checks, reconciliation & validation", "Data masking & synthetic dummy data (Copilot)", "PII / PHI identification & controlled access"] },
+      { index: "02", title: "Pharma & Compliance", domain: "Pharma & Governance", color: "#1d4ed8", wash: "linear-gradient(145deg,#eff6ff,#ffffff)",
         description: "End-to-end stewardship across life sciences and healthcare programs operating under strict regulatory validation.",
-        capabilities: ["Veeva commercial pharma data (Sandoz)", "High- & medium-criticality GxP migrations", "HIPAA standards, audit support & DR"]
-      },
-      {
-        index: "03", title: "Data Governance & Self-Service", domain: "Pharma & Governance",
+        capabilities: ["Veeva commercial pharma data (Sandoz)", "High- & medium-criticality GxP migrations", "HIPAA standards, audit support & DR"] },
+      { index: "03", title: "Data Governance & Self-Service", domain: "Pharma & Governance", color: "#4338ca", wash: "linear-gradient(145deg,#eef2ff,#ffffff)",
         description: "Designing durable semantic layers and repeatable business definitions so teams explore data safely without metric drift.",
-        capabilities: ["Row-level security & semantic layer design", "Procurement (S2C / P2P) & Finance KPIs", "Reusable data assets & enablement handbooks"]
-      },
-      {
-        index: "04", title: "Data Engineering & Modelling", domain: "Cloud & Data",
+        capabilities: ["Row-level security & semantic layer design", "Procurement (S2C / P2P) & Finance KPIs", "Reusable data assets & enablement handbooks"] },
+      { index: "04", title: "Data Engineering & Modelling", domain: "Cloud & Data", color: "#0284c7", wash: "linear-gradient(145deg,#f0f9ff,#ffffff)",
         description: "Scalable cloud data foundations moving fragmented sources into dimensional and medallion architectures.",
-        capabilities: ["Databricks, Snowflake & Azure Data Platform", "Lakehouse / Medallion & Data Mesh patterns", "Advanced SQL, Python & ETL/ELT pipelines"]
-      },
-      {
-        index: "05", title: "Analytics & BI Modernization", domain: "BI Modernization",
+        capabilities: ["Databricks, Snowflake & Azure Data Platform", "Lakehouse / Medallion & Data Mesh patterns", "Advanced SQL, Python & ETL/ELT pipelines"] },
+      { index: "05", title: "Analytics & BI Modernization", domain: "BI Modernization", color: "#e14d2a", wash: "linear-gradient(145deg,#fff7ed,#ffffff)",
         description: "Multi-platform legacy conversions unifying reporting estates onto Microsoft Power BI and Fabric.",
-        capabilities: ["Power BI, Microsoft Fabric & DAX modelling", "Qlik Sense, Cognos, Spotfire & Tableau", "MicroStrategy, BusinessObjects & Crystal Reports"]
-      },
-      {
-        index: "06", title: "Leadership & AI-Accelerated Delivery", domain: "Leadership & Commercials",
+        capabilities: ["Power BI, Microsoft Fabric & DAX modelling", "Qlik Sense, Cognos, Spotfire & Tableau", "MicroStrategy, BusinessObjects & Crystal Reports"] },
+      { index: "06", title: "Leadership & AI-Accelerated Delivery", domain: "Leadership & Commercials", color: "#d97706", wash: "linear-gradient(145deg,#fffbeb,#ffffff)",
         description: "Accountable program execution combining commercial stewardship, talent growth, and modern engineering acceleration.",
-        capabilities: ["20+ engineer teams, hiring & mentoring", "CHF 1.5M P&L, SOWs, estimation & RFPs", "Generative AI engineering & end-user training"]
-      }
+        capabilities: ["20+ engineer teams, hiring & mentoring", "CHF 1.5M P&L, SOWs, estimation & RFPs", "Generative AI engineering & end-user training"] }
     ];
 
     const MIGRATIONS = [
@@ -1066,14 +766,9 @@
     ];
 
     const EXPERIENCES = [
-      {
-        id: "cognizant",
+      { id: "cognizant", color: "#1d4ed8", bg: "#eff6ff",
         role: "Sr. Architect / Sr. Manager â€” Projects (Delivery & Solution Lead)",
-        company: "Cognizant Technology Solutions",
-        location: "Hyderabad, India",
-        dates: "01/2024 â€“ Present",
-        duration: "Current Role",
-        clients: "Novartis & Sandoz",
+        company: "Cognizant Technology Solutions", location: "Hyderabad, India", dates: "01/2024 â€“ Present", duration: "Current Role", clients: "Novartis & Sandoz",
         summary: "Lead end-to-end delivery and solution architecture across two cross-functional pharma teams (20+ engineers), owning commercial performance, GxP-compliant BI modernization, and executive stakeholder alignment.",
         highlights: [
           { lead: "Team & Delivery Leadership", detail: "Own end-to-end delivery for Novartis and Sandoz across two cross-functional teams (20+ resources); mentor engineers, interview and select candidates, write SOWs, and manage estimation.", tags: ["Leadership & Commercials"] },
@@ -1088,31 +783,20 @@
           { lead: "Platform & AI-Accelerated Modernization", detail: "Spearheaded legacy migrations (Qlik, Cognos, Spotfire, MicroStrategy) to Power BI/Fabric; converted Alteryx workflows using Databricks and pioneered Generative AI engineering practices to lift team velocity.", tags: ["Cloud & Data", "BI Modernization"] },
           { lead: "Documentation & Enablement", detail: "Prepare architecture handbooks, design and functional specifications, and lead end-user training across all IT-led projects managed.", tags: ["Leadership & Commercials", "Pharma & Governance"] }
         ],
-        stack: ["Power BI", "Microsoft Fabric", "Databricks", "Veeva Data", "GxP", "Qlik & Cognos", "S2C / P2P", "RFP & P&L"]
-      },
-      {
-        id: "amplify",
+        stack: ["Power BI", "Microsoft Fabric", "Databricks", "Veeva Data", "GxP", "Qlik & Cognos", "S2C / P2P", "RFP & P&L"] },
+      { id: "amplify", color: "#0d9488", bg: "#f0fdfa",
         role: "Sr. Architect (Delivery & Solution Lead)",
-        company: "Amplify Analytix",
-        location: "Bangalore, India",
-        dates: "12/2021 â€“ 12/2023",
-        duration: "2 yrs 1 mo",
-        clients: "Healthcare Revenue Cycle (RCM) Accounts",
+        company: "Amplify Analytix", location: "Bangalore, India", dates: "12/2021 â€“ 12/2023", duration: "2 yrs 1 mo", clients: "Healthcare Revenue Cycle (RCM) Accounts",
         summary: "Led full-lifecycle reporting migrations and cloud data unification for healthcare RCM clients, delivering C-suite visibility into denial rates and cash-flow performance.",
         highlights: [
           { lead: "Platform Migration", detail: "Architected end-to-end delivery converting Tableau dashboards, Crystal Reports, and Cognos estates into Power BI for key Healthcare RCM accounts.", tags: ["BI Modernization"] },
           { lead: "Multi-Source Integration", detail: "Unified Snowflake, SQL Server, Salesforce, and Oracle data sources into governed reporting architectures, including MicroStrategy Intelligence Cubes and Dossiers.", tags: ["Cloud & Data", "BI Modernization"] },
           { lead: "Executive Analytics", detail: "Presented real-time executive dashboards surfacing denial rates, cash flow, and operational RCM metrics that directly optimized revenue cycle performance.", tags: ["BI Modernization", "Leadership & Commercials"] }
         ],
-        stack: ["Power BI", "Snowflake", "Tableau Migration", "Cognos", "MicroStrategy", "Crystal Reports", "Healthcare RCM"]
-      },
-      {
-        id: "conifer",
+        stack: ["Power BI", "Snowflake", "Tableau Migration", "Cognos", "MicroStrategy", "Crystal Reports", "Healthcare RCM"] },
+      { id: "conifer", color: "#e14d2a", bg: "#fff7ed",
         role: "Architect / Senior BI Developer / Lead BI Developer / BI Administrator",
-        company: "Conifer Health Solutions",
-        location: "Tinley Park, IL, USA",
-        dates: "04/2015 â€“ 11/2021",
-        duration: "6 yrs 8 mos",
+        company: "Conifer Health Solutions", location: "Tinley Park, IL, USA", dates: "04/2015 â€“ 11/2021", duration: "6 yrs 8 mos",
         summary: "Built and led BI engineering capabilities over nearly seven years across enterprise data warehousing, HIPAA-compliant data protection, audit readiness, and zero-downtime platform migrations.",
         highlights: [
           { lead: "Team Leadership", detail: "Managed and mentored a BI developer team for 4 years, leading architecture design sessions, peer code reviews, and delivery standards.", tags: ["Leadership & Commercials"] },
@@ -1121,33 +805,24 @@
           { lead: "Data Analysis & Audit Compliance", detail: "Analyzed claims and billing data, resolved reconciliation discrepancies, and supported audit compliance for revenue capture and governance.", tags: ["Pharma & Governance"] },
           { lead: "Zero-Downtime BI Delivery", detail: "Built Tableau dashboards and migrated them to Power BI; decommissioned legacy systems converting Cognos reports to GE Informatics, Power BI, and MicroStrategy with zero operational downtime.", tags: ["BI Modernization"] }
         ],
-        stack: ["Oracle EDW", "Cognos", "Power BI", "Tableau", "MicroStrategy", "HIPAA", "PII / PHI", "Audit Support"]
-      },
-      {
-        id: "upen",
+        stack: ["Oracle EDW", "Cognos", "Power BI", "Tableau", "MicroStrategy", "HIPAA", "PII / PHI", "Audit Support"] },
+      { id: "upen", color: "#4338ca", bg: "#eef2ff",
         role: "Consultant / Senior BI Developer",
-        company: "Upen Group Inc.",
-        location: "Irving, TX, USA",
-        dates: "05/2008 â€“ 04/2015",
-        duration: "7 yrs",
-        clients: "Nike Â· BNY Mellon Â· Concentra Â· Mott Community College",
+        company: "Upen Group Inc.", location: "Irving, TX, USA", dates: "05/2008 â€“ 04/2015", duration: "7 yrs", clients: "Nike Â· BNY Mellon Â· Concentra Â· Mott Community College",
         summary: "Delivered end-to-end enterprise BI solutions and reporting architectures across retail, financial services, healthcare, and higher education.",
         highlights: [
           { lead: "Multi-Industry Enterprise Delivery", detail: "Designed and implemented Cognos and enterprise reporting platforms for major organizations including Nike, BNY Mellon, Concentra, and Mott Community College.", tags: ["BI Modernization", "Leadership & Commercials"] }
         ],
-        stack: ["Cognos", "Enterprise Reporting", "Retail", "Financial Services", "Healthcare"]
-      }
+        stack: ["Cognos", "Enterprise Reporting", "Retail", "Financial Services", "Healthcare"] }
     ];
 
     const FOCUS_AREAS = ["All", "Pharma & Governance", "Cloud & Data", "BI Modernization", "Leadership & Commercials"];
 
-    // Sticky header border
     const header = document.getElementById("site-header");
     const syncHeader = () => header.classList.toggle("scrolled", window.scrollY > 12);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
 
-    // Mobile drawer
     const menuToggle = document.getElementById("menu-toggle");
     const mobileDrawer = document.getElementById("mobile-drawer");
     menuToggle.addEventListener("click", () => {
@@ -1163,45 +838,43 @@
       });
     });
 
-    // Architecture Explorer
     let activeTierId = "governance";
     function renderArchitecture() {
       const tierList = document.getElementById("tier-list");
       const tierPanel = document.getElementById("tier-panel");
-      tierList.innerHTML = ARCHITECTURE_TIERS.map((tier, i) => `
-        <button type="button" role="tab" aria-selected="${tier.id === activeTierId}" class="tier-btn ${tier.id === activeTierId ? "active" : ""}" data-tier="${tier.id}">
-          <span class="tier-left">
-            <span class="tier-idx">${tier.index}</span>
-            <span class="tier-label">${tier.label}</span>
-          </span>
-          <span class="tier-count">${tier.components.length} items</span>
-        </button>
-        ${i < ARCHITECTURE_TIERS.length - 1 ? '<div class="tier-arrow" aria-hidden="true">&#8595;</div>' : ""}
-      `).join("");
+      tierList.innerHTML = ARCHITECTURE_TIERS.map((tier, i) => {
+        const isSel = tier.id === activeTierId;
+        return `
+          <button type="button" role="tab" aria-selected="${isSel}" class="tier-btn ${isSel ? "active" : ""}" data-tier="${tier.id}">
+            <span class="tier-left">
+              <span class="tier-idx" style="color:${isSel ? "#1d4ed8" : tier.accent};">${tier.index}</span>
+              <span class="tier-label">${tier.label}</span>
+            </span>
+            <span class="tier-count">${tier.components.length} items</span>
+          </button>
+          ${i < ARCHITECTURE_TIERS.length - 1 ? '<div class="tier-arrow" aria-hidden="true">&#8595;</div>' : ""}
+        `;
+      }).join("");
 
       const active = ARCHITECTURE_TIERS.find((t) => t.id === activeTierId) || ARCHITECTURE_TIERS[0];
       tierPanel.innerHTML = `
         <div class="tier-panel-meta">
-          <span class="tier-context">${active.clientContext}</span>
-          <span class="mono tabular" style="color:var(--ink-muted);">Layer ${active.index}</span>
+          <span style="color:${active.accent};font-weight:600;">${active.clientContext}</span>
+          <span class="mono tabular" style="color:rgba(191,219,254,0.85);">Layer ${active.index}</span>
         </div>
         <p class="tier-summary">${active.summary}</p>
         <p class="tier-components">${active.components.join(" &middot; ")}</p>
         <ul class="tier-proofs">
-          ${active.proofPoints.map((p) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span>${p}</span></li>`).join("")}
+          ${active.proofPoints.map((p) => `<li><span style="color:${active.accent};font-weight:700;flex-shrink:0;" aria-hidden="true">&rarr;</span><span>${p}</span></li>`).join("")}
         </ul>
       `;
 
       tierList.querySelectorAll(".tier-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTierId = btn.dataset.tier;
-          renderArchitecture();
-        });
+        btn.addEventListener("click", () => { activeTierId = btn.dataset.tier; renderArchitecture(); });
       });
     }
     renderArchitecture();
 
-    // Capabilities Filter
     let activeCapFilter = "All";
     function renderCapabilities() {
       const bar = document.getElementById("cap-filters");
@@ -1209,42 +882,37 @@
         <button type="button" role="tab" aria-selected="${f === activeCapFilter}" class="filter-btn ${f === activeCapFilter ? "active" : ""}" data-cap="${f}">${f}</button>
       `).join("");
       bar.querySelectorAll(".filter-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          activeCapFilter = b.dataset.cap;
-          renderCapabilities();
-        });
+        b.addEventListener("click", () => { activeCapFilter = b.dataset.cap; renderCapabilities(); });
       });
 
       const items = activeCapFilter === "All" ? COMPETENCIES : COMPETENCIES.filter((c) => c.domain === activeCapFilter);
       document.getElementById("comp-grid").innerHTML = items.map((c) => `
-        <div class="card">
+        <div class="card" style="background:${c.wash};">
           <div>
             <div class="card-meta">
-              <span class="idx">${c.index}</span>
+              <span class="idx" style="color:${c.color};">${c.index}</span>
               <span class="dom">${c.domain}</span>
             </div>
             <h3>${c.title}</h3>
             <p>${c.description}</p>
           </div>
           <ul>
-            ${c.capabilities.map((cap) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span>${cap}</span></li>`).join("")}
+            ${c.capabilities.map((cap) => `<li><span style="color:${c.color};font-weight:700;flex-shrink:0;" aria-hidden="true">&rarr;</span><span>${cap}</span></li>`).join("")}
           </ul>
         </div>
       `).join("");
     }
     renderCapabilities();
 
-    // Migration Table
     document.getElementById("migration-body").innerHTML = MIGRATIONS.map((m) => `
       <tr>
         <td class="src">${m.source}</td>
-        <td class="tgt">&rarr; ${m.target}</td>
+        <td class="tgt"><span style="color:var(--coral);">&rarr;</span> ${m.target}</td>
         <td class="sec">${m.sector}</td>
         <td>${m.scope}</td>
       </tr>
     `).join("");
 
-    // Experience Filter & Collapse
     let activeExpFilter = "All";
     const collapsedMap = {};
     function renderExperience() {
@@ -1272,12 +940,12 @@
       list.innerHTML = filtered.map((e) => {
         const isCollapsed = Boolean(collapsedMap[e.id]);
         return `
-          <article class="exp-item">
-            <div>
-              <p class="exp-dates tabular">${e.dates}</p>
+          <article class="studio-card exp-item">
+            <div class="exp-meta-box" style="background:${e.bg};">
+              <p class="exp-dates tabular" style="color:${e.color};">${e.dates}</p>
               <h3 class="exp-company">${e.company}</h3>
               <p class="exp-loc">${e.location} &middot; ${e.duration}</p>
-              ${e.clients ? `<p class="exp-clients"><strong>Key accounts:</strong> ${e.clients}</p>` : ""}
+              ${e.clients ? `<p class="exp-clients"><strong style="color:var(--sapphire);">Key accounts:</strong> ${e.clients}</p>` : ""}
             </div>
             <div>
               <div class="exp-role-row">
@@ -1289,9 +957,9 @@
               <p class="exp-summary">${e.summary}</p>
               <div class="exp-details ${isCollapsed ? "hidden" : ""}">
                 <ul class="exp-list">
-                  ${e.matching.map((h) => `<li><span class="dash" aria-hidden="true">&mdash;</span><span><strong>${h.lead}:</strong> ${h.detail}</span></li>`).join("")}
+                  ${e.matching.map((h) => `<li><span style="color:${e.color};font-weight:700;flex-shrink:0;" aria-hidden="true">&rarr;</span><span><strong>${h.lead}:</strong> ${h.detail}</span></li>`).join("")}
                 </ul>
-                <p class="exp-stack"><strong>Focus &amp; stack:</strong> ${e.stack.join(" &middot; ")}</p>
+                <p class="exp-stack"><strong style="color:${e.color};">Focus &amp; stack:</strong> ${e.stack.join(" &middot; ")}</p>
               </div>
             </div>
           </article>
@@ -1308,34 +976,22 @@
     }
     renderExperience();
 
-    // Contact Modal
     const modal = document.getElementById("contact-modal");
-    const openModal = () => {
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      mobileDrawer.classList.remove("open");
-    };
-    const closeModal = () => {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-    };
+    const openModal = () => { modal.classList.add("open"); document.body.style.overflow = "hidden"; mobileDrawer.classList.remove("open"); };
+    const closeModal = () => { modal.classList.remove("open"); document.body.style.overflow = ""; };
     document.querySelectorAll("[data-open-contact]").forEach((b) => b.addEventListener("click", openModal));
     document.getElementById("modal-close").addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-    // One-click Copy
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(btn.dataset.copy);
           const original = btn.textContent;
           btn.textContent = "Copied";
-          btn.style.color = "var(--accent)";
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.style.color = "";
-          }, 1800);
+          btn.style.color = "var(--teal)";
+          setTimeout(() => { btn.textContent = original; btn.style.color = ""; }, 1800);
         } catch {}
       });
     });
